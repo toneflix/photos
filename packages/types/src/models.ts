@@ -114,12 +114,19 @@ export interface Photo {
   /** Public photos show on Explore. */
   visibility: PhotoVisibility
   license: PhotoLicense
+  /** Made with AI: the owner said so, or the uploaded file did. Shown as a label on Explore. */
+  aiGenerated: boolean
+  /** What the uploaded file said about AI, if anything, whatever the owner chose since. */
+  aiSignal: AiSignal | null
   /** The original's size first, then each smaller preset it can be downloaded at. */
   downloads: PhotoDownloadSize[]
   publishedAt: string | null
   createdAt: string
   updatedAt: string
 }
+
+/** Where an uploaded file said it was made with AI: its Content Credentials, its metadata, or an invisible watermark. */
+export type AiSignal = 'content-credentials' | 'metadata' | 'watermark'
 
 /** A preset download size: `original`, `large`, `medium` or `small`. */
 export type PhotoDownloadPreset = 'original' | 'large' | 'medium' | 'small'
@@ -232,6 +239,8 @@ export interface Book {
 export interface PublicBook extends Book {
   owner: Owner
   space: SpaceLink | null
+  /** Some of the book's photos were made with AI. */
+  aiPhotos: boolean
 }
 
 /**
@@ -349,6 +358,8 @@ export const BOOK_PERMISSIONS: Record<BookPermission, { label: string; descripti
 export interface BookWithPages extends Book {
   pages: BookPage[]
   stats: ContentCounts | null
+  /** Some of the book's photos were made with AI. */
+  aiPhotos: boolean
   /** True when the visitor may edit the book, as its owner or with an access code. */
   canEdit: boolean
   /** True when the visitor would get a zip of at least one photo from the download button. */

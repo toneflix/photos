@@ -55,6 +55,8 @@ export type ListSort = 'latest' | 'oldest'
 export interface PhotoQuery extends PageQuery {
   q?: string
   orientation?: PhotoOrientation
+  /** On Explore: `hide` leaves out photos made with AI, `only` shows just those. */
+  ai?: 'hide' | 'only'
   visibility?: 'private' | 'public'
   sort?: ListSort
   space?: string

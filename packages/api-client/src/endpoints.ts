@@ -169,18 +169,18 @@ export function createEndpoints(alova: PhotosAlova) {
        */
       upload: (
         file: Blob | { uri: string; name: string; type: string },
-        meta: { caption?: string; width?: number; height?: number; takenAt?: string; spaceId?: ID; license?: PhotoLicense } = {},
+        meta: { caption?: string; width?: number; height?: number; takenAt?: string; spaceId?: ID; license?: PhotoLicense; aiGenerated?: boolean } = {},
       ) => {
         const form = new FormData()
         const name = (file as { name?: string }).name
         if (name) form.append('photo', file as Blob, name)
         else form.append('photo', file as Blob)
         for (const [key, value] of Object.entries(meta)) {
-          if (value !== undefined && value !== null && value !== '') form.append(key, String(value))
+          if (value !== undefined && value !== null && value !== '') form.append(key, typeof value === 'boolean' ? (value ? '1' : '0') : String(value))
         }
         return alova.Post<ApiResponse<Photo>>('/photos', form)
       },
-      update: (id: ID, data: Partial<Pick<Photo, 'caption' | 'takenAt' | 'spaceId'> & { visibility: PhotoVisibility; license: PhotoLicense }>) =>
+      update: (id: ID, data: Partial<Pick<Photo, 'caption' | 'takenAt' | 'spaceId' | 'aiGenerated'> & { visibility: PhotoVisibility; license: PhotoLicense }>) =>
         alova.Put<ApiResponse<Photo>>(`/photos/${id}`, data),
       remove: (id: ID) => alova.Delete<ApiResponse<null>>(`/photos/${id}`),
     },

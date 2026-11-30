@@ -26,6 +26,7 @@ export default class ExploreController extends BaseController {
     const filters = await this.validateQuery({
       q: 'nullable|string|max:100',
       orientation: `nullable|in:${Photo.ORIENTATIONS.join(',')}`,
+      ai: `nullable|in:${Photo.AI_FILTERS.join(',')}`,
       sort: `nullable|in:${SORTS.join(',')}`,
       space: 'nullable|string|max:60',
       maker: 'nullable|string|max:60',

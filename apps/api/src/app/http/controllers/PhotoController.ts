@@ -36,6 +36,7 @@ export default class PhotoController extends BaseController {
       takenAt: 'nullable|date',
       spaceId: ['nullable', UUID],
       license: `nullable|in:${Photo.LICENSES.join(',')}`,
+      aiGenerated: 'nullable|boolean',
     })
 
     await limits.ensureRoomFor(Math.min(data.photo.size, await Photo.maxOriginalBytes()))
@@ -48,6 +49,7 @@ export default class PhotoController extends BaseController {
       caption: data.caption || null,
       takenAt: data.takenAt || null,
       license: data.license || null,
+      aiGenerated: Boolean(Number(data.aiGenerated ?? 0)),
     })
 
     return new PhotoResource(photo)
@@ -80,11 +82,13 @@ export default class PhotoController extends BaseController {
       visibility: `nullable|in:${Photo.VISIBILITIES.join(',')}`,
       spaceId: ['nullable', UUID],
       license: `nullable|in:${Photo.LICENSES.join(',')}`,
+      aiGenerated: 'nullable|boolean',
     })
 
     if ('spaceId' in data) photo.spaceId = data.spaceId ? (await SpaceAccess.find(data.spaceId, this.user)).authorize('create').space.id : null
     if (data.visibility) photo.setVisibility(data.visibility)
     if (data.license) photo.license = data.license
+    if (data.aiGenerated != null) photo.aiGenerated = Boolean(Number(data.aiGenerated))
     if ('caption' in data) photo.caption = data.caption || null
     if ('takenAt' in data) photo.takenAt = data.takenAt ? new Date(data.takenAt) : null
 
