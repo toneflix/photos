@@ -8,7 +8,7 @@ export const SETTINGS_GROUPS: { label: string; pages: { to: Href; label: string;
     pages: [
       { to: '/settings/profile', label: 'Profile', hint: 'Your name and photo' },
       { to: '/settings/email', label: 'Email', hint: 'The address you sign in with' },
-      { to: '/settings/plan', label: 'Plan', hint: 'What's included and your payments' },
+      { to: '/settings/plan', label: 'Plan', hint: "What's included and your payments" },
     ],
   },
   {
