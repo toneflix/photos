@@ -27,7 +27,7 @@ export default function PhotoDetail() {
   return <LibraryPhoto key={id} id={id} preview={preview} neighbours={neighbours} />
 }
 
-/** One of your photos: who can see it, its space and licence, its caption, and deleting it. */
+/** One of your photos: who can see it, whether it was made with AI, its space and licence, its caption, and deleting it. */
 function LibraryPhoto({ id, preview, neighbours }: { id: string; preview?: SequencePhoto; neighbours: PhotoNeighbours }) {
   const insets = useSafeAreaInsets()
   const spaces = useSpaces()
@@ -111,6 +111,24 @@ function LibraryPhoto({ id, preview, neighbours }: { id: string; preview?: Seque
             trackColor={{ true: colors.brand600, false: colors.surface300 }}
             thumbColor={colors.white}
             accessibilityLabel="Show on Explore"
+          />
+        </View>
+
+        <View style={styles.panel}>
+          <View style={styles.flex}>
+            <Text variant="label">Made with AI</Text>
+            <Text variant="muted">
+              {photo.aiGenerated ? 'Explore shows an AI generated label.' : 'Turn on if AI made or changed this photo.'}
+              {photo.aiSignal ? ' The file says it was made with AI.' : ''}
+            </Text>
+          </View>
+          <Switch
+            value={photo.aiGenerated}
+            disabled={update.loading}
+            onValueChange={(on) => save({ aiGenerated: on })}
+            trackColor={{ true: colors.brand600, false: colors.surface300 }}
+            thumbColor={colors.white}
+            accessibilityLabel="Made with AI"
           />
         </View>
 
