@@ -1,6 +1,6 @@
 {
   "name": "@photos/mobile",
-  "version": "1.2.3",
+  "version": "1.2.5",
   "baseBuildNumber": 5,
   "main": "expo-router/entry",
   "dependencies": {
