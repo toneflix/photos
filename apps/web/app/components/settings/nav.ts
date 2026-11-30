@@ -11,7 +11,7 @@ export const SETTINGS_GROUPS = [
 	{
 		label: "Security",
 		pages: [
-			{ to: "/settings/password", label: "Password", hint: "Choose a new one" },
+			{ to: "/settings/password", label: "Password", hint: "Choose a new password" },
 			{ to: "/settings/two-step", label: "Two-step sign-in", hint: "A code from your phone after your password" },
 			{ to: "/settings/devices", label: "Devices", hint: "Where you're signed in" },
 		],
