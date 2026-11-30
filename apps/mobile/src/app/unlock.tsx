@@ -13,7 +13,7 @@ export default function Unlock() {
       title="Open a book with a code"
       subtitle={
         <>
-          Enter the code you were given.{' '}
+          Enter the access code to unlock.{' '}
           <Text variant="link" onPress={() => router.replace(user ? '/explore' : '/discover')}>
             Or browse public books
           </Text>

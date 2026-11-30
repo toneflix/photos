@@ -32,7 +32,7 @@ export default function Unlock({ actionData }: Route.ComponentProps) {
 			title="Open a book with a code"
 			subtitle={
 				<>
-					Enter the code you were given.{" "}
+					Enter the access code to unlock.{" "}
 					<Link prefetch="intent" to="/explore/books" className="font-medium text-brand-700 hover:underline">
 						Or browse public books
 					</Link>
