@@ -143,7 +143,8 @@ export default function BookView({ loaderData, actionData }: Route.ComponentProp
 					</div>
 				}
 				topRight={
-					<>
+					/* The flipbook gives buttons in its bars `font: inherit`, so the chips' text size is set here. */
+					<div className="flex items-center gap-2 text-sm font-medium">
 						{book.isOwner && (
 							<Link prefetch="intent" to={`/books/${book.id}/access`} className={`${chip} max-sm:hidden`}>
 								Access codes
@@ -165,7 +166,7 @@ export default function BookView({ loaderData, actionData }: Route.ComponentProp
 								Edit
 							</Link>
 						)}
-					</>
+					</div>
 				}
 			/>
 
