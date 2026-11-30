@@ -137,6 +137,16 @@ export const THEME_FILTER: FilterField = {
 	],
 };
 
+export const AI_FILTER: FilterField = {
+	name: "ai",
+	label: "Made with AI",
+	options: [
+		{ value: "", label: "AI or not" },
+		{ value: "hide", label: "No AI" },
+		{ value: "only", label: "Only AI" },
+	],
+};
+
 export const SORT_FILTER: FilterField = {
 	name: "sort",
 	label: "Order",

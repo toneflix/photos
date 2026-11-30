@@ -20,6 +20,7 @@ export async function handlePhotoIntent(api: PhotosEndpoints, form: FormData) {
 				width: num("width"),
 				height: num("height"),
 				takenAt: String(form.get("takenAt") ?? "") || undefined,
+				aiGenerated: form.get("aiGenerated") === "1" || undefined,
 			});
 			return { ok: true as const, photo };
 		}
@@ -41,6 +42,13 @@ export async function handlePhotoIntent(api: PhotosEndpoints, form: FormData) {
 		if (intent === "visibility") {
 			const { data: photo } = await api.photos.update(String(form.get("photoId")), {
 				visibility: form.get("visibility") === "public" ? "public" : "private",
+			});
+			return { ok: true as const, photo };
+		}
+
+		if (intent === "ai") {
+			const { data: photo } = await api.photos.update(String(form.get("photoId")), {
+				aiGenerated: form.get("aiGenerated") === "1",
 			});
 			return { ok: true as const, photo };
 		}

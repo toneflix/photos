@@ -9,7 +9,8 @@ type Item = { key: string; preview: string; status: "waiting" | "uploading" | "d
 
 /**
  * Drag-and-drop (or pick) photos and upload them one at a time through the
- * given route action, which forwards them to the API. Uploads go into `spaceId` when given.
+ * given route action, which forwards them to the API. Uploads go into `spaceId` when given,
+ * and are marked as made with AI while that box is ticked.
  */
 export function PhotoUploader({ action = "/photos", compact = false, spaceId }: { action?: string; compact?: boolean; spaceId?: string }) {
 	const fetcher = useFetcher();
@@ -18,6 +19,7 @@ export function PhotoUploader({ action = "/photos", compact = false, spaceId }: 
 	const [dragging, setDragging] = useState(false);
 	const [progress, setProgress] = useState<Progress | null>(null);
 	const [items, setItems] = useState<Item[]>([]);
+	const [madeWithAi, setMadeWithAi] = useState(false);
 	const setStatus = (key: string, status: Item["status"]) =>
 		setItems((list) => list.map((it) => (it.key === key ? { ...it, status } : it)));
 	const busy = !!progress && progress.done < progress.total;
@@ -44,6 +46,7 @@ export function PhotoUploader({ action = "/photos", compact = false, spaceId }: 
 				form.set("intent", "upload");
 				form.set("photo", file, file.name);
 				if (spaceId) form.set("spaceId", spaceId);
+				if (madeWithAi) form.set("aiGenerated", "1");
 				if (size) {
 					form.set("width", String(size.width));
 					form.set("height", String(size.height));
@@ -131,6 +134,16 @@ export function PhotoUploader({ action = "/photos", compact = false, spaceId }: 
 					</button>
 				)}
 			</div>
+			<label className={`mt-3 flex items-center gap-2 text-sm text-ink-700 ${compact ? "" : "justify-center"}`}>
+				<input
+					type="checkbox"
+					checked={madeWithAi}
+					disabled={busy}
+					onChange={(event) => setMadeWithAi(event.target.checked)}
+					className="h-4 w-4 accent-brand-600"
+				/>
+				Made with AI
+			</label>
 			{items.length > 0 && (busy || !compact) && (
 				<ul className={`mt-4 flex flex-wrap gap-2 ${compact ? "" : "justify-center"}`}>
 					{items.map((it) => (

@@ -5,7 +5,7 @@ import { useInfiniteList } from "~/lib/use-infinite-list";
 import { PublicPhotoGrid } from "~/components/explore/PublicPhotoGrid";
 import { Empty } from "~/components/explore/Empty";
 import { Spinner } from "~/components/ui";
-import { ORIENTATION_FILTER, SORT_FILTER, SearchFilters, filterParam, searchText } from "~/components/SearchFilters";
+import { AI_FILTER, ORIENTATION_FILTER, SORT_FILTER, SearchFilters, filterParam, searchText } from "~/components/SearchFilters";
 import { parentMeta, type NestedMetaArgs } from "~/lib/nested-meta";
 import { PhotoDialog } from "~/lib/photo-dialog";
 import type { Route } from "./+types/photos";
@@ -25,6 +25,7 @@ export async function loader({ request, params, context }: Route.LoaderArgs) {
 	const filters = {
 		q: searchText(url),
 		orientation: filterParam(url, "orientation", ["landscape", "portrait", "square"] as const),
+		ai: filterParam(url, "ai", ["hide", "only"] as const),
 		sort: filterParam(url, "sort", ["latest", "oldest"] as const),
 	};
 
@@ -41,7 +42,7 @@ export default function ExplorePhotos({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<>
-			<SearchFilters placeholder="Search photos by caption or photographer" filters={[ORIENTATION_FILTER, SORT_FILTER]} />
+			<SearchFilters placeholder="Search photos by caption or photographer" filters={[ORIENTATION_FILTER, AI_FILTER, SORT_FILTER]} />
 			<p className="mt-5 mb-4 text-sm text-ink-500">{loaderData.filtered ? `${loaderData.total} ${loaderData.total === 1 ? "photo" : "photos"} found` : ""}</p>
 			{!photos.length && (
 				<Empty>
