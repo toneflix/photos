@@ -57,7 +57,7 @@ export class Feature {
     {
       key: 'max_photo_size',
       title: 'Largest photo upload',
-      description: 'Bigger files are turned away.',
+      description: 'Large files will be rejected.',
       type: 'limit',
       unit: 'MB',
       fallback: 0,
