@@ -96,7 +96,7 @@ export default function BookAccess({ loaderData, actionData }: Route.ComponentPr
 					<input type="hidden" name="intent" value="create" />
 					{actionData && !actionData.ok && <Alert>{actionData.error}</Alert>}
 					<div className="grid gap-4 sm:grid-cols-[1fr_12rem]">
-						<Field label="Who it's for" hint="Only you see this.">
+						<Field label="Who it's for" hint="Only you can see this.">
 							<Input name="label" maxLength={80} placeholder="e.g. Ada and Tunde" />
 						</Field>
 						<Field label="Works for">
@@ -120,7 +120,7 @@ export default function BookAccess({ loaderData, actionData }: Route.ComponentPr
 				<h2 className="font-display text-xl font-bold text-ink-900">
 					{codes.length ? `${codes.length} ${codes.length === 1 ? "code" : "codes"}` : "No codes yet"}
 				</h2>
-				{!codes.length && <p className="mt-1 text-sm text-ink-500">Codes you create show here with how often they've been used.</p>}
+				{!codes.length && <p className="mt-1 text-sm text-ink-500">Access codes you create will appear here.</p>}
 				<ul className="mt-4 space-y-3">
 					{codes.map((code) => (
 						<CodeCard key={code.id} code={code} highlight={code.id === actionData?.created} />
@@ -242,7 +242,7 @@ function CodeCard({ code, highlight }: { code: BookAccessCode; highlight: boolea
 					<fetcher.Form
 						method="post"
 						onSubmit={(e) => {
-							if (!confirm(`Revoke ${code.code}? Anyone using it loses access straight away.`)) e.preventDefault();
+							if (!confirm(`Revoke ${code.code}? Anyone using it will lose access immediately.`)) e.preventDefault();
 						}}
 					>
 						<input type="hidden" name="intent" value="revoke" />

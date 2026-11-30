@@ -36,10 +36,10 @@ export default class TwoFactorController extends BaseController {
     const valid = !!secret && TwoFactor.verifyCode(this.user as never, secret, String(data.code).replace(/\s/g, ''))
 
     if (!valid) {
-      throw new AuthenticationException('That code is not right', {
+      throw new AuthenticationException('That code is incorrect.', {
         req: this.ctx.req as never,
         status: 422,
-        errors: { code: ['That code is not right. Check the time on your phone and try again.'] },
+        errors: { code: ['That code is incorrect. Make sure the time on your phone is correct and try again.'] },
       })
     }
 

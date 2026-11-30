@@ -53,7 +53,7 @@ export default class UserController extends BaseController {
     if (data.role) {
       const role = await Role.query().where({ slug: data.role }).first()
 
-      abortIf(!role, 'Pick a role that exists.', 422)
+      abortIf(!role, 'Choose a valid role.', 422)
 
       await user.update({ role: role!.slug })
     }
@@ -74,7 +74,7 @@ export default class UserController extends BaseController {
 
     const plan = await Plan.query().where({ slug: String(data.plan) }).first()
 
-    abortIf(!plan, 'Pick a plan that exists.', 422)
+    abortIf(!plan, 'Choose a valid plan.', 422)
 
     if (plan!.isDefault) await Subscriptions.end(user)
     else await Subscriptions.assign(user, plan!, Number(data.cycles) || 1)

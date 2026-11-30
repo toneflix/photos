@@ -59,7 +59,7 @@ export default function Profile({ loaderData, actionData }: Route.ComponentProps
 
 	return (
 		<>
-			<PageHeader title="Profile" description="How you appear on the books you share." />
+			<PageHeader title="Profile" description="How you appear to others on Toneflix Photos." />
 			<div className="space-y-6">
 				<Section title="Photo">
 					<div className="flex flex-wrap items-center gap-5">
@@ -107,7 +107,7 @@ export default function Profile({ loaderData, actionData }: Route.ComponentProps
 						<Field
 							label="Username"
 							error={profile?.fieldErrors.username}
-							hint={`Your profile lives at ${origin}/makers/${user.username}. Use 3 to 30 lower case letters, numbers or underscores.`}
+							hint={`Your profile is at ${origin}/makers/${user.username}. Use 3 to 30 lowercase letters, numbers or underscores.`}
 						>
 							<Input
 								name="username"

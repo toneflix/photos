@@ -23,7 +23,7 @@ export class Authorize {
 
     const granted = await user.permissions()
 
-    if (!this.permissions.some((permission) => granted.includes(permission))) return next(new RequestException('You do not have access to this.', 403))
+    if (!this.permissions.some((permission) => granted.includes(permission))) return next(new RequestException("You don't have permission to do this.", 403))
 
     next()
   }

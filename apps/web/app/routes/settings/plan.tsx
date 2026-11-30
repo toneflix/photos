@@ -60,7 +60,7 @@ export default function PlanSettings({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<>
-			<PageHeader title="Plan" description="What your account includes and how much of it you use." />
+			<PageHeader title="Plan" description="See what your plan includes and how much you've used." />
 			<div className="space-y-6">
 				<Section>
 					<div className="flex flex-wrap items-start justify-between gap-4">
@@ -70,7 +70,7 @@ export default function PlanSettings({ loaderData }: Route.ComponentProps) {
 							<p className="mt-1 text-sm text-ink-500">{endsAt ? `Paid until ${endsAt}.` : plan.plan.description}</p>
 						</div>
 						<Link prefetch="intent" to="/pricing" className={buttonClass(plan.premium ? "secondary" : "primary")}>
-							{plan.premium ? "Add more time" : "See Premium"}
+							{plan.premium ? "Extend your plan" : "See Premium"}
 						</Link>
 					</div>
 					<div className="mt-8 grid gap-6 sm:grid-cols-3">

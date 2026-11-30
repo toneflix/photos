@@ -51,7 +51,7 @@ function LoadBook({ id, code }: { id: string; code: string | null }) {
   if (!book.canEdit) {
     return (
       <View style={styles.center}>
-        <Callout>Only the book's owner, or someone with an editing code, can change it.</Callout>
+        <Callout>Only the owner, or someone with an edit code, can make changes to this book.</Callout>
       </View>
     )
   }
@@ -296,7 +296,7 @@ function Editor({ book: loaded, code }: { book: BookWithPages; code: string | nu
             <View style={styles.empty}>
               <Text style={styles.emptyTitle}>This book has no pages yet</Text>
               <Text variant="muted" style={styles.centerText}>
-                Add a page, then tap photos below to place them. Or fill the book with everything you've uploaded.
+                Add a page, then tap photos below to place them, or fill the book with all your photos.
               </Text>
               <View style={styles.row}>
                 <Button title="Add a page" onPress={() => addPage()} />
@@ -345,7 +345,7 @@ function Editor({ book: loaded, code }: { book: BookWithPages; code: string | nu
               <Text style={styles.kicker}>{loaded.isOwner ? 'YOUR PHOTOS' : 'PHOTOS IN THIS BOOK'}</Text>
               {photos.some((photo) => !used.has(photo.id)) && (
                 <Text variant="link" accessibilityRole="button" onPress={addUnused} style={styles.small}>
-                  Add unused as pages
+                  Add remaining photos as pages
                 </Text>
               )}
             </View>

@@ -39,7 +39,7 @@ export default function Spaces() {
   )
 
   const leave = async (space: SharedSpace) => {
-    if (!(await confirm(`Leave “${space.name}”?`, 'Your photos and books leave the space and stay in your library.', 'Leave'))) return
+    if (!(await confirm(`Leave “${space.name}”?`, 'Your photos and books will be removed from this space but stay in your library.', 'Leave'))) return
 
     await api.spaces.removeMember(space.id, space.membershipId).send().catch(() => undefined)
     shared.update({ data: { ...shared.data, data: sharedSpaces.filter((entry) => entry.id !== space.id) } })
@@ -88,7 +88,7 @@ export default function Spaces() {
           {sharedSpaces.length > 0 && (
             <View style={styles.shared}>
               <Text variant="title">Shared with you</Text>
-              <Text variant="muted">Spaces other people invited you into.</Text>
+              <Text variant="muted">Spaces you've been invited to.</Text>
               {sharedSpaces.map((space) => (
                 <SharedSpaceCard key={space.id} space={space} onLeave={() => leave(space)} />
               ))}

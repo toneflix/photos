@@ -68,7 +68,7 @@ export default function SpaceMembers({ loaderData, actionData }: Route.Component
 				<Form method="post" ref={form} className="mt-4 space-y-5">
 					<input type="hidden" name="intent" value="invite" />
 					{failed?.error && !failed.fieldErrors.email && <Alert>{failed.error}</Alert>}
-					<Field label="Email address" error={failed?.fieldErrors.email} hint="They get an email and join from an account with this address.">
+					<Field label="Email address" error={failed?.fieldErrors.email} hint="We'll send them an email. They'll need an account with this address to join.">
 						<Input name="email" type="email" required maxLength={191} placeholder="ada@example.com" />
 					</Field>
 					<PermissionPicker canManage={space.canEdit} />
@@ -80,7 +80,7 @@ export default function SpaceMembers({ loaderData, actionData }: Route.Component
 
 			<section className="mt-10">
 				<h2 className="font-display text-xl font-bold text-ink-900">
-					{members.length ? `${members.length} ${members.length === 1 ? "person" : "people"}` : "Nobody invited yet"}
+					{members.length ? `${members.length} ${members.length === 1 ? "person" : "people"}` : "No one has been invited yet"}
 				</h2>
 				<ul className="mt-4 space-y-3">
 					{members.map((member) => (
@@ -159,7 +159,7 @@ function MemberCard({ member, canManage, highlight }: { member: SpaceMember; can
 					<p className="truncate font-semibold text-ink-900">{member.name ?? member.email}</p>
 					<p className="truncate text-sm text-ink-500">
 						{member.name ? `${member.email} · ` : ""}
-						{member.status === "invited" ? "Invite sent, not joined yet" : "Joined"}
+						{member.status === "invited" ? "Invite sent. They haven't joined yet." : "Joined"}
 					</p>
 				</div>
 			</div>
@@ -204,7 +204,7 @@ function MemberCard({ member, canManage, highlight }: { member: SpaceMember; can
 								const question =
 									member.status === "invited"
 										? `Cancel the invite to ${member.email}?`
-										: `Remove ${member.name ?? member.email}? Their photos and books leave the space and stay in their own library.`;
+										: `Remove ${member.name ?? member.email}? Their photos and books will be removed from this space but stay in their library.`;
 
 								if (!confirm(question)) e.preventDefault();
 							}}

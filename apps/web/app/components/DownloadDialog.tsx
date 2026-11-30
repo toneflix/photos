@@ -72,7 +72,7 @@ export function DownloadDialog({ photo, href, onClose }: { photo: Pick<Photo, "d
 					))}
 					{ratio && (
 						<SizeOption value="custom" checked={choice === "custom"} onChange={setChoice} label="Custom size">
-							Your own width and height
+							Choose your own width and height
 						</SizeOption>
 					)}
 				</fieldset>
@@ -91,8 +91,7 @@ export function DownloadDialog({ photo, href, onClose }: { photo: Pick<Photo, "d
 							Keep the photo's shape
 						</label>
 						<p className="mt-2 text-xs text-ink-500">
-							{keepShape ? "The height follows the width." : "The photo is cropped from the centre to this size."} Photos are never made larger than the
-							original.
+							{keepShape ? "The height will adjust to match the width." : "The photo will be cropped from the centre to fit this size."} Photos are never enlarged beyond their original size.
 						</p>
 					</div>
 				)}

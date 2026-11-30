@@ -8,7 +8,7 @@ const BRANDING_KEYS = ['kicker', 'brand', 'imprint'] as const
 /** The branding inputs, with the defaults admins set as placeholders. */
 function brandingFields({ bookKicker, bookImprint }: AppLimits): { key: keyof BookBrandingInput; label: string; placeholder: string; hint: string }[] {
   return [
-    { key: 'kicker', label: 'Cover line', placeholder: bookKicker, hint: 'Small capitals above the title on the cover.' },
+    { key: 'kicker', label: 'Cover line', placeholder: bookKicker, hint: 'Shown in small capitals above the title on the cover.' },
     { key: 'brand', label: 'Your brand', placeholder: 'Ada Studio', hint: 'Printed on the back cover, above the imprint.' },
     { key: 'imprint', label: 'Back cover name', placeholder: bookImprint, hint: `Printed on the back cover in place of ${bookImprint}.` },
   ]

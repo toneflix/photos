@@ -37,7 +37,7 @@ export default function SignUp() {
       }
     >
       {!registrationOpen ? (
-        <Callout>Sign-ups are closed right now. If you already have an account, sign in instead.</Callout>
+        <Callout>We're not accepting new sign-ups right now. If you already have an account, please sign in.</Callout>
       ) : (
         <>
           {problem.summary ? <Callout>{problem.summary}</Callout> : null}
@@ -55,7 +55,7 @@ export default function SignUp() {
               textContentType="emailAddress"
             />
           </Field>
-          <Field label="Password" error={problem.fields.password} hint="At least 8 characters.">
+          <Field label="Password" error={problem.fields.password} hint="Use at least 8 characters.">
             <Input
               value={password}
               onChangeText={setPassword}

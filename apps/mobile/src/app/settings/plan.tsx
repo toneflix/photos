@@ -21,7 +21,7 @@ export default function Plan() {
   const problem = request.error ?? payments.error
 
   return (
-    <SettingsPage title="Plan" description="What your account includes and how much of it you use.">
+    <SettingsPage title="Plan" description="See what your plan includes and how much you've used.">
       {problem ? <Callout>{FormProblem.from(problem).message}</Callout> : null}
       {!plan ? (
         request.error ? null : (
@@ -40,7 +40,7 @@ export default function Plan() {
             <Usage label="Storage" used={plan.usage.storage.used} limit={plan.usage.storage.limit} format={formatBytes} />
             <Usage label="Books" used={plan.usage.books} limit={Number(plan.features.max_books) || 0} />
             <Usage label="Spaces" used={plan.usage.spaces} limit={Number(plan.features.max_spaces) || 0} />
-            <Button title={plan.premium ? 'Add more time' : 'See Premium'} variant={plan.premium ? 'secondary' : 'primary'} onPress={() => Linking.openURL(webUrl('/pricing')).catch(() => undefined)} />
+            <Button title={plan.premium ? 'Extend your plan' : 'See Premium'} variant={plan.premium ? 'secondary' : 'primary'} onPress={() => Linking.openURL(webUrl('/pricing')).catch(() => undefined)} />
           </Section>
 
           <Section title="What's included">

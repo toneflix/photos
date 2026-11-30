@@ -55,7 +55,7 @@ export default function SignUp({ loaderData, actionData }: Route.ComponentProps)
 				</>
 			}
 		>
-			{!registrationOpen && <Alert>Sign-ups are closed right now. If you already have an account, sign in instead.</Alert>}
+			{!registrationOpen && <Alert>We're not accepting new sign-ups right now. If you already have an account, please sign in.</Alert>}
 			<Form method="post" className={`space-y-5 ${registrationOpen ? "" : "hidden"}`}>
 				{loaderData?.next && <input type="hidden" name="next" value={loaderData.next} />}
 				{actionData?.error && !Object.keys(actionData.fieldErrors).length && <Alert>{actionData.error}</Alert>}
@@ -65,7 +65,7 @@ export default function SignUp({ loaderData, actionData }: Route.ComponentProps)
 				<Field label="Email" error={actionData?.fieldErrors.email}>
 					<Input name="email" type="email" autoComplete="email" required defaultValue={actionData?.email} />
 				</Field>
-				<Field label="Password" error={actionData?.fieldErrors.password} hint="At least 8 characters.">
+				<Field label="Password" error={actionData?.fieldErrors.password} hint="Use at least 8 characters.">
 					<Input name="password" type="password" autoComplete="new-password" minLength={8} required />
 				</Field>
 				<Button type="submit" className="w-full py-3" disabled={busy}>

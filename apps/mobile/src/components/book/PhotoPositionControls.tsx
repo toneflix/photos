@@ -15,7 +15,7 @@ export function PhotoPositionControls({ position, onChange }: { position: PhotoP
   return (
     <View style={styles.row}>
       <Text variant="muted" style={styles.hint}>
-        Drag the photo to choose what shows. Pinch to zoom.
+        Drag the photo to adjust what's shown. Pinch to zoom.
       </Text>
       <ZoomButton icon="remove" label="Zoom out" disabled={crop.zoom <= PHOTO_ZOOM.min} onPress={() => zoom(-STEP)} />
       <Text style={styles.zoom}>{crop.zoom.toFixed(1)}×</Text>

@@ -18,7 +18,7 @@ import { UserResource } from '@app/http/resources/UserResource'
  */
 export default class AuthController extends BaseController {
   async register() {
-    abortIf(!(await Settings.get('accounts.registration_open')), 'Sign-ups are closed right now.', 403)
+    abortIf(!(await Settings.get('accounts.registration_open')), "We're not accepting new sign-ups right now.", 403)
 
     this.body.email = User.normalizeEmail(this.body.email)
 
@@ -124,7 +124,7 @@ export default class AuthController extends BaseController {
 
     return new GenericResource({ email }).additional({
       status: 'success',
-      message: 'If that address has an account, a reset link is on its way.',
+      message: "If an account exists for that email, we've sent a reset link.",
       code: 200,
     })
   }
@@ -138,12 +138,12 @@ export default class AuthController extends BaseController {
     const reset = await PasswordReset.fromToken(String(data.token))
     const user = reset && !reset.isExpired() ? await User.query().where({ email: reset.email }).first() : null
 
-    assertFound(user, 'This reset link has expired. Ask for a new one.', 422)
+    assertFound(user, 'This reset link has expired. Please request a new one.', 422)
 
     await user.changePassword(String(data.password))
     await user.markEmailVerified()
 
-    return new UserResource(user).additional({ status: 'success', message: 'Password updated. Sign in with it now.', code: 200 })
+    return new UserResource(user).additional({ status: 'success', message: 'Password updated. You can now sign in with your new password.', code: 200 })
   }
 
   async verifyEmail() {
@@ -154,7 +154,7 @@ export default class AuthController extends BaseController {
 
     const user = await User.fromVerificationToken(String(data.token), data.email ? String(data.email) : null)
 
-    assertFound(user, 'This confirmation link has expired. Send yourself a new one from settings.', 422)
+    assertFound(user, 'This confirmation link has expired. You can request a new one from your settings.', 422)
 
     await user.markEmailVerified()
 

@@ -33,10 +33,10 @@ export class BaseController extends Controller<HttpContext> {
   protected async confirmPassword(password: unknown, field = 'password') {
     if (await this.user.checkPassword(String(password))) return
 
-    throw new AuthenticationException('Your password is not right', {
+    throw new AuthenticationException('Incorrect password.', {
       req: this.ctx.req as never,
       status: 422,
-      errors: { [field]: ['Your password is not right'] },
+      errors: { [field]: ['Incorrect password.'] },
     })
   }
 

@@ -61,7 +61,7 @@ export default class BookAccessCodeController extends BaseController {
     return new BookAccessCodeResource(code).additional({ status: 'success', message: 'Access code updated', code: 200 })
   }
 
-  /** Revoke a code. Anyone using it loses access straight away. */
+  /** Revoke a code. Anyone using it will lose access immediately. */
   async destroy() {
     const code = await this.ownedCode()
 
@@ -75,7 +75,7 @@ export default class BookAccessCodeController extends BaseController {
     const data = await this.validate({ code: 'required|string|max:32' })
     const visitor = String(this.ctx.req.ip)
 
-    await (await BookAccessCode.guesses(visitor)).ensureAllowed('Too many wrong access codes.')
+    await (await BookAccessCode.guesses(visitor)).ensureAllowed('Too many incorrect access codes.')
 
     const code = await BookAccessCode.attempt(data.code, visitor)
 
@@ -93,7 +93,7 @@ export default class BookAccessCodeController extends BaseController {
     const data = await this.validate({ code: 'required|string|max:32' })
     const visitor = String(this.ctx.req.ip)
 
-    await (await BookAccessCode.guesses(visitor)).ensureAllowed('Too many wrong access codes.')
+    await (await BookAccessCode.guesses(visitor)).ensureAllowed('Too many incorrect access codes.')
 
     const code = await BookAccessCode.attempt(data.code, visitor)
 

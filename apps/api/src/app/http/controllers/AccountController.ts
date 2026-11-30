@@ -71,7 +71,7 @@ export default class AccountController extends BaseController {
 
     return new UserResource(this.user).additional({
       status: 'success',
-      message: 'Password changed. Your other devices were signed out.',
+      message: "Password changed. You've been signed out on your other devices.",
       code: 200,
     })
   }
@@ -128,7 +128,7 @@ export default class AccountController extends BaseController {
 
     return new GenericResource({ deleted: true }).additional({
       status: 'success',
-      message: 'Your account and everything in it was deleted',
+      message: 'Your account and everything in it has been deleted',
       code: 200,
     })
   }

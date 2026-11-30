@@ -95,6 +95,6 @@ describe('Uploads', () => {
     ])
 
     expect(res.status).toBe(413)
-    expect(res.body.message).toBe('Send one file at a time.')
+    expect(res.body.message).toBe('Please upload one file at a time.')
   })
 })

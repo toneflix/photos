@@ -47,7 +47,7 @@ type Kind = 'zip' | 'pdf' | 'images' | 'print'
 
 const PAGE_FORMATS = [
   { format: 'pdf', title: 'Pages as a PDF', detail: 'Every page as designed, ready to print', button: 'PDF' },
-  { format: 'images', title: 'Pages as images', detail: 'Each page as a PNG in a zip', button: 'Zip' },
+  { format: 'images', title: 'Pages as images', detail: 'Each page as a PNG image, in a zip file', button: 'Zip' },
 ] as const
 
 /** Every download the visitor has for a book: the photos as a zip and, for owners, the pages as a PDF or images. */
@@ -80,7 +80,7 @@ export function DownloadOptions({ book, code, onClose }: { book: BookWithPages; 
     <Sheet title="Download" onClose={onClose}>
       {problem ? <Callout>{problem}</Callout> : null}
       {book.canDownload && (
-        <Option title="Photos" detail={book.permissions.includes('transfer') ? 'Every original photo, as a zip' : 'Openly licensed photos, as a zip'}>
+        <Option title="Photos" detail={book.permissions.includes('transfer') ? 'All original photos, in a zip file' : 'Openly licensed photos, in a zip file'}>
           <Button title="Zip" variant="secondary" loading={busy === 'zip'} disabled={!!busy} onPress={() => run('zip')} />
         </Option>
       )}
@@ -98,12 +98,12 @@ export function DownloadOptions({ book, code, onClose }: { book: BookWithPages; 
         ),
       )}
       {book.pageDownloads.print ? (
-        <Option title="Print" detail={busy === 'print' ? 'Getting your book ready to print…' : 'Every page as designed, from your printer'}>
+        <Option title="Print" detail={busy === 'print' ? 'Getting your book ready to print…' : 'Send every page to your printer'}>
           <Button title="Print" variant="secondary" loading={busy === 'print'} disabled={!!busy} onPress={() => run('print')} />
         </Option>
       ) : (
         book.isOwner && (
-          <Option title="Print" detail="Every page as designed, from your printer, with Premium">
+          <Option title="Print" detail="Send every page to your printer. Available with Premium.">
             <Button title="See Premium" onPress={() => Linking.openURL(webUrl('/pricing')).catch(() => undefined)} />
           </Option>
         )

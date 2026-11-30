@@ -201,7 +201,7 @@ export default () => {
             env: 'BOOK_KICKER',
             type: 'text',
             label: 'Cover line',
-            help: 'Small capitals above the title on the cover.',
+            help: 'Shown in small capitals above the title on the cover.',
             max: 60,
           },
           {

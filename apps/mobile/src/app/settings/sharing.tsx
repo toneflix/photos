@@ -31,26 +31,26 @@ export default function Sharing() {
     })
 
   const lockAll = async () => {
-    if (!(await confirm('Make all books private?', 'Shared links stop working until you share each book again.', 'Make private'))) return
+    if (!(await confirm('Make all books private?', 'Shared links will stop working until you share each book again.', 'Make private'))) return
 
     await lock.run(async () => {
       const { data } = await api.account.lockBooks().send()
 
       bookLists.reload()
 
-      return data.updated ? `${data.updated} ${data.updated === 1 ? 'book is' : 'books are'} private now.` : 'All your books were already private.'
+      return data.updated ? `${data.updated} ${data.updated === 1 ? 'book is' : 'books are'} private now.` : 'All your books are already private.'
     })
   }
 
   return (
-    <SettingsPage title="Sharing" description="Who can open your new books and reuse your new photos.">
+    <SettingsPage title="Sharing" description="Choose who can open your new books and use your new photos.">
       <Section title="Who can open a new book">
         {VISIBILITY.map((option) => (
           <Choice key={option.value} label={option.label} hint={option.hint} selected={visibility === option.value} onPress={() => setVisibility(option.value)} />
         ))}
       </Section>
 
-      <Section title="Licence for new photos" description="What people may do with your photos on Explore.">
+      <Section title="Licence for new photos" description="What others can do with your photos on Explore.">
         <Text variant="link" accessibilityRole="link" onPress={() => router.push('/licenses')}>
           About licences
         </Text>
@@ -63,14 +63,14 @@ export default function Sharing() {
         <View style={styles.toggle}>
           <View style={styles.flex}>
             <Text style={styles.label}>Show my name on work I share</Text>
-            <Text variant="small">When off, people don't see who made your public photos and books, and only you can open your profile.</Text>
+            <Text variant="small">When this is off, your name is hidden on your public photos and books, and only you can see your profile.</Text>
           </View>
           <Switch value={showName} onValueChange={setShowName} trackColor={{ true: colors.brand600, false: colors.surface300 }} />
         </View>
         <View style={styles.toggle}>
           <View style={styles.flex}>
             <Text style={styles.label}>Show view and download counts on my public work</Text>
-            <Text variant="small">When off, only you see how often your photos, books and spaces are viewed and downloaded.</Text>
+            <Text variant="small">When this is off, only you can see how often your photos, books and spaces are viewed and downloaded.</Text>
           </View>
           <Switch value={showCounts} onValueChange={setShowCounts} trackColor={{ true: colors.brand700, false: colors.surface300 }} />
         </View>
@@ -79,7 +79,7 @@ export default function Sharing() {
       {privacy.problem.message ? <Callout>{privacy.problem.message}</Callout> : null}
       <Button title={privacy.busy ? 'Saving…' : 'Save'} size="lg" loading={privacy.busy} onPress={save} />
 
-      <Section title="Stop sharing everything" description="Makes every book private at once. Shared links stop working.">
+      <Section title="Stop sharing everything" description="Make all your books private at once. Shared links will stop working.">
         {lock.problem.message ? <Callout>{lock.problem.message}</Callout> : null}
         <Button title="Make all books private" variant="secondary" loading={lock.busy} onPress={lockAll} />
       </Section>

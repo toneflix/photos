@@ -18,16 +18,16 @@ export default function Password() {
       setPassword('')
       setAgain('')
 
-      return 'Password changed. Your other devices were signed out.'
+      return "Password changed. You've been signed out on your other devices."
     })
 
   return (
-    <SettingsPage title="Password" description="Changing it signs you out on every other device.">
+    <SettingsPage title="Password" description="Changing your password will sign you out on all other devices.">
       <Section>
         <Field label="Current password" error={change.problem.fields.currentPassword}>
           <Input value={current} onChangeText={setCurrent} secureTextEntry autoComplete="current-password" textContentType="password" />
         </Field>
-        <Field label="New password" error={change.problem.fields.password} hint="At least 8 characters.">
+        <Field label="New password" error={change.problem.fields.password} hint="Use at least 8 characters.">
           <Input value={password} onChangeText={setPassword} secureTextEntry autoComplete="new-password" textContentType="newPassword" />
         </Field>
         <Field label="Type it again" error={change.problem.fields.password_confirmation}>

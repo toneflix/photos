@@ -15,7 +15,7 @@ export const SETTINGS_GROUPS: { label: string; pages: { to: Href; label: string;
     label: 'Security',
     pages: [
       { to: '/settings/password', label: 'Password', hint: 'Choose a new password' },
-      { to: '/settings/two-step', label: 'Two-step sign-in', hint: 'A code from your phone after your password' },
+      { to: '/settings/two-step', label: 'Two-step sign-in', hint: 'Use a code from your phone to sign in' },
       { to: '/settings/devices', label: 'Devices', hint: "Where you're signed in" },
     ],
   },
@@ -23,14 +23,14 @@ export const SETTINGS_GROUPS: { label: string; pages: { to: Href; label: string;
     label: 'Privacy',
     pages: [
       { to: '/settings/sharing', label: 'Sharing', hint: 'Who can open your books' },
-      { to: '/settings/data', label: 'Your data', hint: "A copy of your photos and books" },
-      { to: '/settings/delete-account', label: 'Delete account', hint: 'Your books and photos too', danger: true },
+      { to: '/settings/data', label: 'Your data', hint: "Download a copy of your photos and books" },
+      { to: '/settings/delete-account', label: 'Delete account', hint: 'Permanently delete your account and photos', danger: true },
     ],
   },
 ]
 
 export const VISIBILITY: { value: Visibility; label: string; hint: string }[] = [
   { value: 'private', label: 'Only me', hint: 'Nobody else can open new books until you share them.' },
-  { value: 'shared', label: 'Anyone with the link', hint: 'New books open for people you send the link to.' },
-  { value: 'public', label: 'Public', hint: 'New books show on Explore for everyone to open.' },
+  { value: 'shared', label: 'Anyone with the link', hint: 'Anyone you send the link to can open new books.' },
+  { value: 'public', label: 'Public', hint: 'New books appear on Explore for everyone.' },
 ]

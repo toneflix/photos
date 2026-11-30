@@ -54,7 +54,7 @@ export function DownloadSheet({ photo, owned, onClose }: { photo: Pick<Photo, 'i
         {photo.downloads.map((option) => (
           <SizeOption key={option.size} label={LABELS[option.size]} detail={option.width && option.height ? `${option.width} × ${option.height}` : 'Full size'} selected={choice === option.size} onPress={() => setChoice(option.size)} />
         ))}
-        {ratio && <SizeOption label="Custom size" detail="Your own width and height" selected={choice === 'custom'} onPress={() => setChoice('custom')} />}
+        {ratio && <SizeOption label="Custom size" detail="Choose your own width and height" selected={choice === 'custom'} onPress={() => setChoice('custom')} />}
       </View>
 
       {choice === 'custom' && (
@@ -66,7 +66,7 @@ export function DownloadSheet({ photo, owned, onClose }: { photo: Pick<Photo, 'i
           </View>
           <CheckOption
             label="Keep the photo's shape"
-            description={`${keepShape ? 'The height follows the width.' : 'The photo is cropped from the centre to this size.'} Photos are never made larger than the original.`}
+            description={`${keepShape ? 'The height will adjust to match the width.' : 'The photo will be cropped from the centre to fit this size.'} Photos are never enlarged beyond their original size.`}
             checked={keepShape}
             onPress={() => setKeepShape(!keepShape)}
           />

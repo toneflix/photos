@@ -46,7 +46,7 @@ function ListTop({
       <SearchFilters placeholder={placeholder} filters={filters} values={values.values} onChange={values.set} />
       {values.active && <Text variant="muted">{`${total} ${total === 1 ? noun[0] : noun[1]} found`}</Text>}
       {error ? <Callout>{FormProblem.from(error).message}</Callout> : null}
-      {!count && !loading && !error && <Text variant="muted">{values.active ? `No ${noun[1]} match. Try other words or clear the filters.` : empty}</Text>}
+      {!count && !loading && !error && <Text variant="muted">{values.active ? `No ${noun[1]} found. Try different words or clear the filters.` : empty}</Text>}
     </View>
   )
 }
@@ -108,7 +108,7 @@ export function PublicBooks({ header, space, maker }: { header?: ReactElement; s
           filters={[THEME_FILTER, SORT_FILTER]}
           state={{ filters, total: list.total ?? 0, count: books.length, loading: list.loading, error: list.error }}
           noun={['book', 'books']}
-          empty={space ? 'No public books in this space yet.' : maker ? 'No public books yet.' : 'No public books yet. Set a book to Public in its editor and it shows up here.'}
+          empty={space ? 'No public books in this space yet.' : maker ? 'No public books yet.' : 'No public books yet. Make a book public from its editor and it will show up here.'}
         />
       }
       renderItem={({ item: book }) => (
@@ -162,7 +162,7 @@ export function PublicSpaces({ header, maker }: { header?: ReactElement; maker?:
           filters={[SORT_FILTER]}
           state={{ filters, total: list.total ?? 0, count: spaces.length, loading: list.loading, error: list.error }}
           noun={['space', 'spaces']}
-          empty={maker ? 'No public spaces yet.' : 'No public spaces yet. Make one of your spaces public and it shows up here.'}
+          empty={maker ? 'No public spaces yet.' : 'No public spaces yet. Make one of your spaces public and it will show up here.'}
         />
       }
       renderItem={({ item: space }) => (

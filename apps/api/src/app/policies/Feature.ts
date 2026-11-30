@@ -109,8 +109,8 @@ export class Feature {
     },
     {
       key: 'transfer_codes',
-      title: 'Hand books to clients',
-      description: 'Access codes that let a client claim a book you made.',
+      title: 'Hand books over',
+      description: 'Codes that let someone take ownership of a book you made.',
       type: 'toggle',
       fallback: false,
     },
@@ -145,7 +145,7 @@ export class Feature {
     {
       key: 'book_zip',
       title: 'Book downloads',
-      description: 'Let you and your clients download a whole book as a zip.',
+      description: 'Download a whole book as a zip file.',
       type: 'toggle',
       fallback: false,
     },

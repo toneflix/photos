@@ -36,7 +36,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 		<div className="min-h-dvh bg-canvas">
 			{loaderData.deleted && (
 				<p className="bg-ink-900 px-6 py-3 text-center text-sm text-white">
-					Your account and everything in it was deleted. Thank you for sharing your photos with us.
+					Your account and everything in it has been deleted. Thank you for sharing your photos with us.
 				</p>
 			)}
 

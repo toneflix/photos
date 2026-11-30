@@ -43,7 +43,7 @@ export default function SpaceForm() {
   }, [existing.data])
 
   const destroy = async () => {
-    const ok = await confirm('Delete this space?', 'Its photos and books stay in your library.', 'Delete')
+    const ok = await confirm('Delete this space?', 'Its photos and books will stay in your library.', 'Delete')
 
     if (ok) remove.send().catch(() => undefined)
   }
@@ -71,7 +71,7 @@ export default function SpaceForm() {
         <Field
           label="Web address"
           error={problem.fields.slug}
-          hint={id ? "Changing it breaks links you've already shared." : 'Leave empty to make one from the name. Lowercase letters, numbers and dashes.'}
+          hint={id ? "Changing it will break links you've already shared." : 'Leave blank to create one from the name. Lowercase letters, numbers and dashes.'}
         >
           <Input
             value={slug}
@@ -91,8 +91,8 @@ export default function SpaceForm() {
             <Text variant="label">Public space</Text>
             <Text variant="muted">
               {visibility === 'public'
-                ? 'Anyone can browse its public photos and books, and it shows on Explore.'
-                : 'Only you and the people you invite can open it. Its photos and books stay off Explore.'}
+                ? 'Anyone can browse its public photos and books, and it appears on Explore.'
+                : "Only you and people you invite can open it. Its photos and books won't appear on Explore."}
             </Text>
           </View>
           <Switch

@@ -184,7 +184,7 @@ export function BookSettings({
           {book.isOwner && (
             <CheckOption
               label="Allow downloads"
-              description="People who open the book can download its openly licensed photos. Clients with a transfer code always can."
+              description="People who open the book can download its openly licensed photos. Anyone with a transfer code can always download them."
               checked={allowDownloads}
               onPress={() => setAllowDownloads(!allowDownloads)}
             />

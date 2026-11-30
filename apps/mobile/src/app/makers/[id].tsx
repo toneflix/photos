@@ -39,7 +39,7 @@ export default function MakerPage() {
 
   const header = (
     <View style={styles.header}>
-      {!maker.isListed && <Callout tone="warning">Only you can see this page, because you keep your name off the work you share.</Callout>}
+      {!maker.isListed && <Callout tone="warning">Only you can see this page because your name is hidden on the work you share.</Callout>}
       <View style={styles.identity}>
         <Avatar user={maker} size={64} />
         <View style={styles.names}>

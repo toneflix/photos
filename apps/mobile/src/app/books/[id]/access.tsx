@@ -49,7 +49,7 @@ export default function BookAccess() {
         Codes
       </Text>
       {codes.loading && !list.length ? <ActivityIndicator color={colors.ink500} /> : null}
-      {!codes.loading && !list.length ? <Text variant="muted">No codes yet. Make one above to share the book.</Text> : null}
+      {!codes.loading && !list.length ? <Text variant="muted">No access codes yet. Create one above to share this book.</Text> : null}
       {list.map((code) => (
         <CodeCard
           key={code.id}
@@ -94,7 +94,7 @@ function NewCode({ bookId, onCreated }: { bookId: string; onCreated: (code: Book
     <View style={styles.card}>
       <Text variant="title">New code</Text>
       {error ? <Callout>{error}</Callout> : null}
-      <Field label="Who it's for" hint="Only you see this.">
+      <Field label="Who it's for" hint="Only you can see this.">
         <Input value={label} onChangeText={setLabel} maxLength={80} placeholder="e.g. Ada and Tunde" />
       </Field>
       <Field label="Works for">
@@ -135,7 +135,7 @@ function CodeCard({ bookId, code, onChange, onRevoked }: { bookId: string; code:
     })
 
   const revoke = async () => {
-    if (!(await confirm('Revoke this code?', 'Anyone using it loses access to the book.', 'Revoke'))) return
+    if (!(await confirm('Revoke this code?', 'Anyone using this code will lose access to the book.', 'Revoke'))) return
 
     await run(async () => {
       await api.books.revokeAccessCode(bookId, code.id).send()
@@ -193,7 +193,7 @@ function PermissionPicker({ selected, onChange }: { selected: BookPermission[]; 
 
   return (
     <View style={styles.permissions}>
-      <CheckOption label={BOOK_PERMISSIONS.view.label} description={`${BOOK_PERMISSIONS.view.description}. Every code allows this.`} checked disabled />
+      <CheckOption label={BOOK_PERMISSIONS.view.label} description={`${BOOK_PERMISSIONS.view.description}. All codes include this.`} checked disabled />
       {EXTRA.map((permission) => (
         <CheckOption
           key={permission}

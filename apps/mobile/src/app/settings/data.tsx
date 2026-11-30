@@ -6,7 +6,7 @@ import { downloadAccountExport } from '@/lib/account-export'
 import { useAction } from '@/lib/use-action'
 import { colors } from '@/theme'
 
-const INCLUDED = ['Every photo, as the original file you uploaded', "Your books, with each page's layout, photos and words", 'Your account details and settings']
+const INCLUDED = ['All your photos, as the original files you uploaded', "Your books, including each page's layout, photos and text", 'Your account details and settings']
 
 export default function Data() {
   const download = useAction()
@@ -22,7 +22,7 @@ export default function Data() {
         ))}
         {download.problem.message ? <Callout>{download.problem.message}</Callout> : null}
         <Button title={download.busy ? 'Preparing your zip…' : 'Download a zip'} loading={download.busy} onPress={() => download.run(downloadAccountExport)} />
-        <Text variant="small">Large libraries can take a minute to start downloading.</Text>
+        <Text variant="small">If you have lots of photos, the download may take a minute to start.</Text>
       </Section>
     </SettingsPage>
   )

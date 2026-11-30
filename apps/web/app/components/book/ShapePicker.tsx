@@ -70,7 +70,7 @@ export function ShapePicker({
 					</Link>
 				</p>
 			) : (
-				<p className="mt-2 text-xs text-ink-500">The cover and every page take this shape.</p>
+				<p className="mt-2 text-xs text-ink-500">The cover and all pages will use this shape.</p>
 			)}
 		</fieldset>
 	);
