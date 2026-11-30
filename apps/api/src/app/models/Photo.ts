@@ -1,3 +1,4 @@
+import { AiSignals, type AiSignal } from '@app/support/AiSignals'
 import { Book } from './Book'
 import { ImageFile } from '@app/support/ImageFile'
 import { PhotoImage } from '@app/support/PhotoImage'
@@ -26,6 +27,8 @@ export interface PhotoFilters {
   sort?: string | null
   /** Only photos in this space. */
   space?: string | null
+  /** `hide` leaves out photos made with AI; `only` shows just those. */
+  ai?: string | null
 }
 
 export interface UploadedPhoto {
@@ -56,6 +59,8 @@ export interface PhotoDetails {
   takenAt?: string | null
   spaceId?: string | null
   license?: PhotoLicense | null
+  /** Whether the owner says it was made with AI. Files that say so are marked either way. */
+  aiGenerated?: boolean | null
 }
 
 export class Photo extends Model {
@@ -75,6 +80,10 @@ export class Photo extends Model {
   declare visibility: PhotoVisibility
   declare publishedAt: Date | null
   declare license: PhotoLicense
+  /** Made with AI, by the owner's say or because the file said so on upload. */
+  declare aiGenerated: boolean
+  /** What the uploaded file said about AI, whatever the owner chose. */
+  declare aiSignal: AiSignal | null
   declare viewCount: number
   declare downloadCount: number
   declare createdAt: Date
@@ -86,6 +95,9 @@ export class Photo extends Model {
   /** How width compares to height for each orientation. */
   static readonly SHAPES: Record<string, '>' | '<' | '='> = { landscape: '>', portrait: '<', square: '=' }
   static readonly LICENSES = ['all-rights-reserved', 'cc-by', 'cc-by-nc', 'cc0']
+
+  /** How Explore can narrow photos by the AI label. */
+  static readonly AI_FILTERS = ['hide', 'only']
 
   /** Preset download sizes, by their longest side in pixels. */
   static readonly DOWNLOAD_SIZES: Record<string, number> = { large: 1920, medium: 1280, small: 640 }
@@ -113,6 +125,8 @@ export class Photo extends Model {
     publishedAt: 'published_at',
     viewCount: 'view_count',
     downloadCount: 'download_count',
+    aiGenerated: 'ai_generated',
+    aiSignal: 'ai_signal',
   }
 
   protected override casts = {
@@ -136,10 +150,11 @@ export class Photo extends Model {
   /**
    * Store an upload under the owner's folder and record its path. Type and size come from the file's bytes when readable.
    * Originals over the size cap are compressed first; formats that can't be re-encoded are kept as uploaded.
-   * A WebP copy for showing in the app is stored beside the original.
+   * A WebP copy for showing in the app is stored beside the original. AI labels are read from the file as uploaded.
    */
   static async upload(owner: User, file: UploadedPhoto, details: PhotoDetails = {}): Promise<Photo> {
     const image = ImageFile.read(file.buffer)
+    const aiSignal = await new AiSignals(file.buffer).read()
     const mimeType = image?.mimeType ?? file.mimetype
     const upload = new PhotoImage(file.buffer, mimeType)
     const original = await upload.fitWithin(await Photo.maxOriginalBytes()).catch(() => null)
@@ -166,6 +181,8 @@ export class Photo extends Model {
       caption: details.caption ?? null,
       takenAt: details.takenAt ? new Date(details.takenAt) : null,
       license: details.license || owner.defaultLicense || 'all-rights-reserved',
+      aiGenerated: !!details.aiGenerated || !!aiSignal,
+      aiSignal,
     })
   }
 
@@ -194,6 +211,19 @@ export class Photo extends Model {
     return true
   }
 
+  /**
+   * Read the stored original again for AI signals. A signal marks the photo as made with AI;
+   * without one the owner's own choice stays. Returns the signal found.
+   */
+  async classify(): Promise<AiSignal | null> {
+    const bytes = Buffer.from(await Storage.disk(this.disk as never).getBytes(this.path))
+    const aiSignal = await new AiSignals(bytes).read()
+
+    await this.update(aiSignal ? { aiSignal, aiGenerated: true } : { aiSignal })
+
+    return aiSignal
+  }
+
   /** A private copy of this photo, files included, in another person's library. */
   async copyTo(owner: User): Promise<Photo> {
     const storage = Storage.disk(this.disk as never)
@@ -216,6 +246,8 @@ export class Photo extends Model {
       height: this.height,
       caption: this.caption,
       takenAt: this.takenAt,
+      aiGenerated: this.aiGenerated,
+      aiSignal: this.aiSignal,
       spaceId: null,
     })
   }
@@ -254,11 +286,13 @@ export class Photo extends Model {
     return query.scope('narrowed', filters, 'createdAt')
   }
 
-  /** Filter by shape and order newest or oldest first. Photos without a known size match no shape. */
+  /** Filter by shape and AI label, and order newest or oldest first. Photos without a known size match no shape. */
   scopeNarrowed(query: QueryBuilder<Photo>, filters: PhotoFilters, by: 'publishedAt' | 'createdAt'): QueryBuilder<Photo> {
     const shape = Photo.SHAPES[filters.orientation ?? '']
 
     if (shape) query.whereColumn('width', shape, 'height')
+    if (filters.ai === 'hide') query.where({ aiGenerated: false })
+    if (filters.ai === 'only') query.where({ aiGenerated: true })
 
     return filters.sort === 'oldest' ? query.oldest(by) : query.latest(by)
   }

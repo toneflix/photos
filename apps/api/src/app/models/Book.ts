@@ -221,6 +221,21 @@ export class Book extends Model {
     return photos.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id))
   }
 
+  /** Whether any photo on the book's pages or cover is marked as made with AI. */
+  async hasAiPhotos(): Promise<boolean> {
+    const pages = await this.pages().getResults()
+    const ids = [...new Set([...pages.all().flatMap((page) => page.photoIds ?? []), ...(this.coverPhotoId ? [this.coverPhotoId] : [])])]
+
+    if (!ids.length) return false
+
+    return (
+      (await Photo.query()
+        .whereIn('id', ids as never)
+        .where({ aiGenerated: true })
+        .count()) > 0
+    )
+  }
+
   /** Delete the book, its pages and any drawn copies of them. Photos stay in the library. */
   async remove(): Promise<void> {
     await Book.transaction(async () => {

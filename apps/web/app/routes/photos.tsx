@@ -277,7 +277,8 @@ function PhotoDialog({ photo: initial, spaces, moves, onClose }: { photo: Photo;
 	const mover = useFetcher<typeof action>();
 	const moved = mover.data && "photo" in mover.data ? mover.data.photo : undefined;
 	const licensing = useFetcher<typeof action>();
-	const updated = [licensing.data, visibility.data]
+	const labelling = useFetcher<typeof action>();
+	const updated = [licensing.data, visibility.data, labelling.data]
 		.map((result) => (result && "photo" in result ? result.photo : undefined))
 		.filter(Boolean)
 		.sort((a, b) => b!.updatedAt.localeCompare(a!.updatedAt))[0];
@@ -285,6 +286,7 @@ function PhotoDialog({ photo: initial, spaces, moves, onClose }: { photo: Photo;
 	const photo = updated ?? initial;
 	const license = licenseFor((licensing.formData?.get("license") as Photo["license"] | null) ?? photo.license);
 	const isPublic = pending ? pending === "public" : photo.visibility === "public";
+	const madeWithAi = labelling.formData ? labelling.formData.get("aiGenerated") === "1" : photo.aiGenerated;
 	const deleting = fetcher.state !== "idle" && fetcher.formData?.get("intent") === "delete";
 	const saving = fetcher.state !== "idle" && fetcher.formData?.get("intent") === "caption";
 	const [downloading, setDownloading] = useState(false);
@@ -355,6 +357,27 @@ function PhotoDialog({ photo: initial, spaces, moves, onClose }: { photo: Photo;
 							<span className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition ${isPublic ? "translate-x-5" : ""}`} />
 						</button>
 					</visibility.Form>
+					<labelling.Form method="post" className="flex items-start justify-between gap-4 rounded-lg bg-surface-100 p-3">
+						<input type="hidden" name="intent" value="ai" />
+						<input type="hidden" name="photoId" value={photo.id} />
+						<input type="hidden" name="aiGenerated" value={madeWithAi ? "0" : "1"} />
+						<span className="text-sm">
+							<span className="block font-semibold text-ink-900">Made with AI</span>
+							<span className="text-ink-500">
+								{madeWithAi ? "Explore shows an AI generated label." : "Turn on if AI made or changed this photo."}
+								{photo.aiSignal && (photo.aiSignal === "visible-mark" ? " It carries an AI tool's mark." : " The file says it was made with AI.")}
+							</span>
+						</span>
+						<button
+							type="submit"
+							role="switch"
+							aria-checked={madeWithAi}
+							aria-label="Made with AI"
+							className={`relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition ${madeWithAi ? "bg-brand-700" : "bg-surface-300"}`}
+						>
+							<span className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition ${madeWithAi ? "translate-x-5" : ""}`} />
+						</button>
+					</labelling.Form>
 					{spaces.length > 0 && (
 						<mover.Form method="post" onChange={(event) => mover.submit(event.currentTarget)}>
 							<input type="hidden" name="intent" value="space" />

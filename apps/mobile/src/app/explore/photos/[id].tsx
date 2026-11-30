@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useRequest } from 'alova/client'
 import { creditLine, licenseFor, type PublicPhotoDetail } from '@photos/types'
 import { COVERS } from '@/components/BookCover'
+import { AiBadge } from '@/components/explore/AiBadge'
 import { Owner } from '@/components/explore/Owner'
 import { ContentCounts } from '@/components/ContentCounts'
 import { PhotoScreen } from '@/components/PhotoScreen'
@@ -68,6 +69,19 @@ function PublicPhotoPage({ id, preview, neighbours }: { id: string; preview?: Se
           {photo.takenAt ? `Taken ${formatDate(photo.takenAt)} · ` : ''}Shared {formatDate(photo.publishedAt ?? photo.createdAt)}
         </Text>
         <ContentCounts stats={photo.stats} />
+
+        {photo.aiGenerated && (
+          <View style={styles.panel}>
+            <AiBadge />
+            <Text variant="muted">
+              {photo.aiSignal === 'visible-mark'
+                ? "This photo carries an AI tool's mark."
+                : photo.aiSignal
+                  ? "This photo's file says it was made with AI."
+                  : 'The maker says this photo was made with AI.'}
+            </Text>
+          </View>
+        )}
 
         <LicensePanel photo={photo} />
 

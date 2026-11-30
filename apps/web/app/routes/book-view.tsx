@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { BookDownload } from "~/components/book/BookDownload";
+import { AiBadge } from "~/components/explore/AiBadge";
 import { ContentCounts } from "~/components/ContentCounts";
 import { data, Form, Link, redirect, useLocation, useNavigation } from "react-router";
 import { cloudflareContext } from "~/lib/cloudflare";
@@ -138,6 +139,7 @@ export default function BookView({ loaderData, actionData }: Route.ComponentProp
 							</svg>
 						</Link>
 						<ContentCounts stats={book.stats} light className="max-sm:hidden" />
+						{book.aiPhotos && <AiBadge label="AI photos" overlay />}
 					</div>
 				}
 				topRight={

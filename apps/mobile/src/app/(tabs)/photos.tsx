@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ActivityIndicator, SectionList, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native'
+import { ActivityIndicator, SectionList, StyleSheet, Switch, TextInput, View, useWindowDimensions } from 'react-native'
 import { router, useLocalSearchParams } from 'expo-router'
 import * as ImagePicker from 'expo-image-picker'
 import { usePagination } from 'alova/client'
@@ -53,6 +53,7 @@ export default function Photos() {
   const inset = useTabBarInset()
   const [selecting, setSelecting] = useState(false)
   const [picked, setPicked] = useState<string[]>([])
+  const [madeWithAi, setMadeWithAi] = useState(false)
   const tile = (width - PADDING * 2 - GAP * (COLUMNS - 1)) / COLUMNS
   const space = spaces.find((item) => item.id === filters.query.space) ?? null
 
@@ -73,7 +74,7 @@ export default function Photos() {
   const upload = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsMultipleSelection: true, orderedSelection: true, selectionLimit: 50, exif: true, quality: 1 })
 
-    if (!result.canceled) await uploads.add(result.assets, space?.id)
+    if (!result.canceled) await uploads.add(result.assets, space?.id, madeWithAi)
   }
 
   const open = (photo: Photo) => {
@@ -106,10 +107,25 @@ export default function Photos() {
       {selecting ? (
         <Button title="Cancel" variant="ghost" onPress={stopSelecting} />
       ) : (
-        <View style={styles.actions}>
-          <Button title="Upload photos" style={styles.flex} disabled={uploads.busy} onPress={() => upload().catch(() => undefined)} />
-          {total > 0 && <Button title="Make a book" variant="secondary" style={styles.flex} onPress={() => setSelecting(true)} />}
-        </View>
+        <>
+          <View style={styles.actions}>
+            <Button title="Upload photos" style={styles.flex} disabled={uploads.busy} onPress={() => upload().catch(() => undefined)} />
+            {total > 0 && <Button title="Make a book" variant="secondary" style={styles.flex} onPress={() => setSelecting(true)} />}
+          </View>
+          <View style={styles.aiRow}>
+            <Text variant="muted" style={styles.flex}>
+              Made with AI
+            </Text>
+            <Switch
+              value={madeWithAi}
+              disabled={uploads.busy}
+              onValueChange={setMadeWithAi}
+              trackColor={{ true: colors.brand600, false: colors.surface300 }}
+              thumbColor={colors.white}
+              accessibilityLabel="Uploads were made with AI"
+            />
+          </View>
+        </>
       )}
       {uploading.length > 0 && <UploadProgress />}
       {(total > 0 || filters.active || spaces.length > 0) && (
@@ -236,6 +252,7 @@ const styles = StyleSheet.create({
   header: { gap: 14, paddingTop: 20, paddingBottom: 8 },
   titleRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 12 },
   actions: { flexDirection: 'row', gap: 10 },
+  aiRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   month: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 10, backgroundColor: 'rgba(244,247,252,0.94)' },
   row: { flexDirection: 'row', gap: GAP, marginBottom: GAP },
   spinner: { marginVertical: 24 },

@@ -17,7 +17,7 @@ export interface UploadState {
   failed: string[]
 }
 
-/** Uploads picked photos one at a time and reports progress, then refreshes the photo lists. */
+/** Uploads picked photos one at a time and reports progress, then refreshes the photo lists. `aiGenerated` marks them all as made with AI. */
 export class UploadQueue {
   private state: UploadState = { items: [], done: 0, failed: [] }
   private listeners = new Set<() => void>()
@@ -36,7 +36,7 @@ export class UploadQueue {
     return this.state.done < this.state.items.length
   }
 
-  async add(assets: ImagePickerAsset[], spaceId?: string) {
+  async add(assets: ImagePickerAsset[], spaceId?: string, aiGenerated = false) {
     if (!assets.length || this.busy) return
 
     const stamp = Date.now()
@@ -60,6 +60,7 @@ export class UploadQueue {
           height: asset.height || undefined,
           takenAt: takenAt(asset),
           spaceId,
+          aiGenerated: aiGenerated || undefined,
         })
         this.setStatus(i, 'done')
         this.publish({ ...this.state, done: this.state.done + 1 })

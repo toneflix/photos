@@ -8,9 +8,10 @@ import { SearchFilters } from '@/components/SearchFilters'
 import { SpaceCard } from '@/components/spaces/SpaceCard'
 import { Callout, Text } from '@/components/ui'
 import { api } from '@/lib/api'
-import { ORIENTATION_FILTER, SORT_FILTER, THEME_FILTER, useFilters } from '@/lib/filters'
+import { AI_FILTER, ORIENTATION_FILTER, SORT_FILTER, THEME_FILTER, useFilters } from '@/lib/filters'
 import { FormProblem } from '@/lib/forms'
 import { colors, fonts, radius } from '@/theme'
+import { AiBadge } from './AiBadge'
 import { Owner } from './Owner'
 import { PhotoWall } from './PhotoWall'
 
@@ -71,7 +72,7 @@ export function PublicPhotos({ header, space, maker }: { header?: ReactElement; 
         <ListTop
           header={header}
           placeholder="Search photos by caption or photographer"
-          filters={[ORIENTATION_FILTER, SORT_FILTER]}
+          filters={[ORIENTATION_FILTER, AI_FILTER, SORT_FILTER]}
           state={{ filters, total: list.total ?? 0, count: photos.length, loading: list.loading, error: list.error }}
           noun={['photo', 'photos']}
           empty={space ? 'No public photos in this space yet.' : maker ? 'No public photos yet.' : 'No one has shared a photo yet. Open a photo in your library and turn on Show on Explore.'}
@@ -125,6 +126,11 @@ export function PublicBooks({ header, space, maker }: { header?: ReactElement; s
               {book.pageCount} {book.pageCount === 1 ? 'page' : 'pages'}
             </Text>
           </View>
+          {book.aiPhotos && (
+            <View style={styles.aiBook}>
+              <AiBadge label="AI photos" />
+            </View>
+          )}
         </View>
       )}
       onEndReachedThreshold={0.6}
@@ -191,6 +197,7 @@ const styles = StyleSheet.create({
   bookRow: { gap: 16, marginBottom: 24 },
   cover: { borderRadius: radius.md, overflow: 'hidden', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' },
   title: { marginTop: 10, fontFamily: fonts.display, fontSize: 15 },
+  aiBook: { marginTop: 6 },
   meta: { marginTop: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 6 },
   owner: { marginTop: 6 },
   gap: { height: 28 },

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import type { PublicPhoto, PublicPhotoDetail } from "@photos/types";
 import { DownloadDialog } from "~/components/DownloadDialog";
 import { PhotoArrows } from "~/components/PhotoArrows";
+import { AiBadge } from "~/components/explore/AiBadge";
 import { Owner } from "~/components/explore/Owner";
 import { ContentCounts } from "~/components/ContentCounts";
 import { PublicPhotoGrid } from "~/components/explore/PublicPhotoGrid";
@@ -79,6 +80,15 @@ export function PhotoView({ photo, more, onClose, moves = {} }: { photo: PublicP
 					</p>
 					<ContentCounts stats={photo.stats} className="mt-2" />
 				</div>
+
+				{photo.aiGenerated && (
+					<div className="panel rounded-xl p-4">
+						<AiBadge />
+						<p className="mt-2 text-sm text-ink-500">
+							{aiNote(photo)}
+						</p>
+					</div>
+				)}
 
 				<LicensePanel photo={photo} />
 
@@ -181,6 +191,14 @@ function IconOpen() {
 		</svg>
 	);
 }
+
+/** Why the photo carries the AI label. */
+const aiNote = (photo: PublicPhotoDetail) => {
+	if (photo.aiSignal === "visible-mark") return "This photo carries an AI tool's mark.";
+	if (photo.aiSignal) return "This photo's file says it was made with AI.";
+
+	return "The maker says this photo was made with AI.";
+};
 
 const formatDate = (value: string) =>
 	new Date(value).toLocaleDateString(undefined, {

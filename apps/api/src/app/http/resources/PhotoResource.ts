@@ -20,6 +20,8 @@ export class PhotoResource extends Resource {
       visibility: photo.visibility,
       publishedAt: photo.publishedAt,
       license: photo.license,
+      aiGenerated: !!photo.aiGenerated,
+      aiSignal: photo.aiSignal ?? null,
       downloads: photo.downloadSizes(),
       createdAt: photo.createdAt,
       updatedAt: photo.updatedAt,

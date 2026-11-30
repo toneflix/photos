@@ -7,6 +7,7 @@ import { CoverView } from "@toneflix/flipbook-react";
 import { Empty } from "~/components/explore/Empty";
 import { Owner } from "~/components/explore/Owner";
 import { Spinner } from "~/components/ui";
+import { AiBadge } from "~/components/explore/AiBadge";
 import { SORT_FILTER, SearchFilters, THEME_FILTER, filterParam, searchText } from "~/components/SearchFilters";
 import { parentMeta, type NestedMetaArgs } from "~/lib/nested-meta";
 import type { Route } from "./+types/books";
@@ -82,7 +83,8 @@ function PublicBookCard({ book }: { book: PublicBook }) {
 			<h2 className="mt-3 truncate font-display font-bold text-ink-900">{book.title}</h2>
 			<div className="mt-1 flex items-center justify-between gap-2">
 				<Owner owner={book.owner} />
-				<span className="shrink-0 text-sm text-ink-500">
+				<span className="flex shrink-0 items-center gap-2 text-sm text-ink-500">
+					{book.aiPhotos && <AiBadge label="AI photos" />}
 					{book.pageCount} {book.pageCount === 1 ? "page" : "pages"}
 				</span>
 			</div>

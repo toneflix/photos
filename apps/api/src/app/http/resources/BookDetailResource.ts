@@ -39,6 +39,7 @@ export class BookDetailResource extends BookResource {
         caption: page.caption,
         photos: page.placements().flatMap(({ id, frame, position }) => (serialized.has(id) ? [{ ...serialized.get(id), frame, position }] : [])),
       })),
+      aiPhotos: photos.some((photo) => photo.aiGenerated),
       canEdit: !!this.access?.can('edit'),
       canDownload: this.access ? await this.access.canDownload(photos) : false,
       pageDownloads: this.access ? await this.access.pageDownloads() : { pdf: false, images: false, print: false },

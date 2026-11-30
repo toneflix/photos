@@ -7,6 +7,7 @@ import type { PublicPhoto } from '@photos/types'
 import { useTabBarInset } from '@/components/GlassTabBar'
 import { explorePhotos } from '@/lib/photo-sequence'
 import { colors, radius } from '@/theme'
+import { AiBadge } from './AiBadge'
 import { Owner } from './Owner'
 
 const GAP = 10
@@ -28,7 +29,7 @@ function columns(photos: PublicPhoto[]) {
   return cols
 }
 
-/** A two-column wall of public photos, with who took each one. Opening one shows its page, which swipes through the wall. */
+/** A two-column wall of public photos, with who took each one and a label on those made with AI. Opening one shows its page, which swipes through the wall. */
 export function PhotoWall({
   photos,
   header,
@@ -72,6 +73,11 @@ export function PhotoWall({
               >
                 <Image source={{ uri: photo.thumbnailUrl ?? photo.url }} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} recyclingKey={photo.id} />
                 <LinearGradient colors={['transparent', 'rgba(0,0,0,0.55)']} style={styles.shade} />
+                {photo.aiGenerated && (
+                  <View style={styles.ai}>
+                    <AiBadge overlay />
+                  </View>
+                )}
                 <View style={styles.owner}>
                   <Owner owner={photo.owner} light plain />
                 </View>
@@ -92,5 +98,6 @@ const styles = StyleSheet.create({
   tile: { borderRadius: radius.md, overflow: 'hidden', backgroundColor: colors.surface200 },
   shade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 56 },
   owner: { position: 'absolute', left: 8, right: 8, bottom: 8 },
+  ai: { position: 'absolute', left: 8, top: 8 },
   spinner: { marginVertical: 24 },
 })

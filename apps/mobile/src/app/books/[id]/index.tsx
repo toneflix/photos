@@ -9,6 +9,7 @@ import { useRequest } from 'alova/client'
 import type { BookPermission, BookWithPages } from '@photos/types'
 import { Flipbook } from '@toneflix/flipbook-native'
 import { AuthFrame } from '@/components/AuthFrame'
+import { AiBadge } from '@/components/explore/AiBadge'
 import { ContentCounts } from '@/components/ContentCounts'
 import { CodeForm } from '@/components/access/CodeForm'
 import { Sheet } from '@/components/access/Sheet'
@@ -128,6 +129,7 @@ function Book({ book, code, startPage, reload }: { book: BookWithPages; code: st
               <Ionicons name="chevron-back" size={20} color={colors.white} />
             </Pressable>
             {width >= COUNTS_MIN_WIDTH && <ContentCounts stats={book.stats} light />}
+            {book.aiPhotos && <AiBadge label="AI photos" overlay />}
           </View>
         }
         topRight={
