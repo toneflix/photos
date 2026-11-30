@@ -32,5 +32,5 @@ export const SETTINGS_GROUPS: { label: string; pages: { to: Href; label: string;
 export const VISIBILITY: { value: Visibility; label: string; hint: string }[] = [
   { value: 'private', label: 'Only me', hint: 'Nobody else can open new books until you share them.' },
   { value: 'shared', label: 'Anyone with the link', hint: 'New books open for people you send the link to.' },
-  { value: 'public', label: 'Public', hint: 'New books are open to everyone with the link, and can be listed later.' },
+  { value: 'public', label: 'Public', hint: 'New books show on Explore for everyone to open.' },
 ]
