@@ -54,7 +54,7 @@ export function BookDownload({ book, className }: { book: BookWithPages; classNa
 		);
 
 	return (
-		<div className="relative inline-flex">
+		<div className="relative inline-flex items-stretch">
 			{main && (
 				<FileLink
 					option={main}
@@ -66,9 +66,9 @@ export function BookDownload({ book, className }: { book: BookWithPages; classNa
 					<span className="max-sm:sr-only">{download.pending === main.href ? "Preparing…" : "Download"}</span>
 				</FileLink>
 			)}
-			<details className="group">
+			<details className="group flex">
 				<summary
-					className={`${className} inline-flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden ${main ? "rounded-l-none border-l border-white/20 pl-2 pr-3" : "max-sm:px-2"}`}
+					className={`${className} flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden ${main ? "rounded-l-none border-l border-white/20 pl-2 pr-3" : "max-sm:px-2"}`}
 					aria-label="Download options"
 				>
 					{!main && (
