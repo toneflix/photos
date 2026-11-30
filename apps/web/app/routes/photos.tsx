@@ -365,7 +365,7 @@ function PhotoDialog({ photo: initial, spaces, moves, onClose }: { photo: Photo;
 							<span className="block font-semibold text-ink-900">Made with AI</span>
 							<span className="text-ink-500">
 								{madeWithAi ? "Explore shows an AI generated label." : "Turn on if AI made or changed this photo."}
-								{photo.aiSignal && (photo.aiSignal === "visible-mark" ? " It carries an AI tool's mark." : " The file says it was made with AI.")}
+								{photo.aiSignal && " We found AI signals in this photo."}
 							</span>
 						</span>
 						<button

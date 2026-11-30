@@ -194,8 +194,7 @@ function IconOpen() {
 
 /** Why the photo carries the AI label. */
 const aiNote = (photo: PublicPhotoDetail) => {
-	if (photo.aiSignal === "visible-mark") return "This photo carries an AI tool's mark.";
-	if (photo.aiSignal) return "This photo's file says it was made with AI.";
+	if (photo.aiSignal) return "This photo was created or edited with AI.";
 
 	return "The maker says this photo was made with AI.";
 };
