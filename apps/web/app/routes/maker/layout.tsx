@@ -54,7 +54,7 @@ export default function MakerLayout({ loaderData }: Route.ComponentProps) {
 		<main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
 			{!maker.isListed && (
 				<p className="mb-6 rounded-xl bg-surface-100 px-5 py-3 text-sm text-ink-700">
-					Only you can see this page, because you keep your name off the work you share.{" "}
+					Only you can see this page because your name is hidden on the work you share.{" "}
 					<Link prefetch="intent" to="/settings/sharing" className="font-semibold text-brand-700 hover:underline">
 						Show your name
 					</Link>

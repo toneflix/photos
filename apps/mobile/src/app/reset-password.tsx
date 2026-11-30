@@ -35,7 +35,7 @@ export default function ResetPassword() {
   if (!token) {
     return (
       <AuthFrame title="This link is incomplete" subtitle={subtitle}>
-        <Text variant="muted">Open the reset link from your email again, or ask for a new one.</Text>
+        <Text variant="muted">Please open the link from your email again, or request a new one.</Text>
       </AuthFrame>
     )
   }
@@ -43,7 +43,7 @@ export default function ResetPassword() {
   return (
     <AuthFrame title="Choose a new password" subtitle={subtitle}>
       {problem.summary ? <Callout>{problem.summary}</Callout> : null}
-      <Field label="New password" error={problem.fields.password} hint="At least 8 characters.">
+      <Field label="New password" error={problem.fields.password} hint="Use at least 8 characters.">
         <Input
           value={password}
           onChangeText={setPassword}
@@ -57,7 +57,7 @@ export default function ResetPassword() {
       <Field label="Type it again">
         <Input value={confirmation} onChangeText={setConfirmation} secureTextEntry autoComplete="new-password" textContentType="newPassword" />
       </Field>
-      <Text variant="small">Every device signed in to your account will be signed out.</Text>
+      <Text variant="small">You'll be signed out on all your devices.</Text>
       <Button title={reset.loading ? 'Saving…' : 'Save new password'} size="lg" loading={reset.loading} onPress={() => submit().catch(() => undefined)} />
     </AuthFrame>
   )

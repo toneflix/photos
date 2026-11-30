@@ -47,7 +47,7 @@ export default function Books() {
         {filters.active
           ? `${total} ${total === 1 ? 'book matches' : 'books match'}.`
           : total === 0 && !list.loading
-            ? 'Bind your photos into your first book.'
+            ? 'Turn your photos into your first book.'
             : `${total} ${total === 1 ? 'book' : 'books'} on your shelf.`}
       </Text>
       <View style={styles.headerActions}>
@@ -63,7 +63,7 @@ export default function Books() {
         />
       )}
       {list.error ? <Callout>{FormProblem.from(list.error).message}</Callout> : null}
-      {filters.active && total === 0 && !list.loading && <Text variant="muted">No books match. Try other words or clear the filters.</Text>}
+      {filters.active && total === 0 && !list.loading && <Text variant="muted">No books found. Try different words or clear the filters.</Text>}
     </View>
   )
 

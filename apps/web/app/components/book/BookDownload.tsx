@@ -28,18 +28,18 @@ export function BookDownload({ book, className }: { book: BookWithPages; classNa
 	if (book.canDownload)
 		options.push({
 			label: "Photos",
-			detail: book.permissions.includes("transfer") ? "Every original photo, as a zip" : "Openly licensed photos, as a zip",
+			detail: book.permissions.includes("transfer") ? "All original photos, in a zip file" : "Openly licensed photos, in a zip file",
 			href: `/books/${book.id}/download`,
 		});
 	for (const [format, label, detail] of [
 		["pdf", "Pages as a PDF", "Every page as designed, ready to print"],
-		["images", "Pages as images", "Each page as designed, as a PNG in a zip"],
+		["images", "Pages as images", "Each page as a PNG image, in a zip file"],
 	] as const) {
 		if (book.pageDownloads[format]) options.push({ label, detail, href: `/books/${book.id}/pages/${format}`, prepared: true });
 		else if (book.isOwner) options.push({ label, detail, href: "/pricing", upgrade: true });
 	}
-	if (book.pageDownloads.print) options.push({ label: "Print", detail: "Every page as designed, from your printer", href: `/books/${book.id}/print`, print: true });
-	else if (book.isOwner) options.push({ label: "Print", detail: "Every page as designed, from your printer", href: "/pricing", upgrade: true });
+	if (book.pageDownloads.print) options.push({ label: "Print", detail: "Send every page to your printer", href: `/books/${book.id}/print`, print: true });
+	else if (book.isOwner) options.push({ label: "Print", detail: "Send every page to your printer", href: "/pricing", upgrade: true });
 
 	const files = options.filter((option) => !option.upgrade && !option.print);
 	const main = files[0];

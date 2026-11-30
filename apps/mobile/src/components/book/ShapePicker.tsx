@@ -58,7 +58,7 @@ export function ShapePicker({ value, allowed, onChange }: { value: PageShape; al
         </Text>
       ) : (
         <Text variant="muted" style={styles.note}>
-          The cover and every page take this shape.
+          The cover and all pages will use this shape.
         </Text>
       )}
     </Field>

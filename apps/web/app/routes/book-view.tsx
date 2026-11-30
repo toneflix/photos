@@ -67,7 +67,7 @@ export async function loader({ request, params, context }: Route.LoaderArgs) {
 		if (!code) return { book: null, startPage, fullscreen, signedIn, error: null };
 
 		return data(
-			{ book: null, startPage, fullscreen, signedIn, error: "The access code you used no longer opens this book." },
+			{ book: null, startPage, fullscreen, signedIn, error: "The access code you used no longer works for this book." },
 			{ headers: { "Set-Cookie": await codes.forget(params.id) } },
 		);
 	}
@@ -190,7 +190,7 @@ function ClaimPanel({ book, signedIn, error, onClose }: { book: BookWithPages; s
 				“{book.title}” moves to your shelf with its own copies of every photo. You can edit it, share it and choose who can open it.
 				{owner ? ` ${owner} will no longer be able to open or change it.` : " Its current owner will no longer be able to open or change it."}
 			</p>
-			<p className="mt-3 text-sm text-ink-500">Every access code for the book stops working, so share new ones once it's yours.</p>
+			<p className="mt-3 text-sm text-ink-500">Once the book is yours, its old access codes will stop working. You can create new ones to share it.</p>
 			{error && (
 				<div className="mt-4">
 					<Alert>{error}</Alert>
@@ -202,12 +202,12 @@ function ClaimPanel({ book, signedIn, error, onClose }: { book: BookWithPages; s
 						Not now
 					</Button>
 					<Button type="submit" name="intent" value="claim" disabled={busy}>
-						{busy ? "Moving it to your shelf…" : "Make it mine"}
+						{busy ? "Moving it to your books…" : "Make it mine"}
 					</Button>
 				</Form>
 			) : (
 				<div className="mt-6 space-y-3">
-					<p className="text-sm font-medium text-ink-900">Sign in or join first, then come back to this page.</p>
+					<p className="text-sm font-medium text-ink-900">Please sign in or create an account first, then come back to this page.</p>
 					<div className="flex justify-end gap-2">
 						<Link prefetch="intent" to={`/signin?next=${next}`} className={buttonClass("secondary")}>
 							Sign in
@@ -253,11 +253,11 @@ function LockedBook({ error }: { error: string | null }) {
 	const { pathname } = useLocation();
 
 	return (
-		<AuthFrame title="This book is locked" subtitle="It's private. Enter the access code its owner gave you to open it.">
+		<AuthFrame title="This book is locked" subtitle="Enter the access code to unlock.">
 			<Form method="post" className="space-y-5">
 				{error && <Alert>{error}</Alert>}
 				<input type="hidden" name="intent" value="unlock" />
-				<Field label="Access code" hint="Like K7QM-4XTP. Capitals and the dash don't matter.">
+				<Field label="Access code" hint="For example, K7QM-4XTP. Case and dashes don't matter.">
 					<Input
 						name="code"
 						required

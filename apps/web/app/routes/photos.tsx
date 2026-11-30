@@ -103,13 +103,13 @@ export default function Photos({ loaderData }: Route.ComponentProps) {
 							: space
 								? `${total} ${total === 1 ? "photo" : "photos"} in ${space.name}.`
 								: total === 0
-									? "Upload the photos you want in your books."
+									? "Upload photos to use in your books."
 									: `${total} ${total === 1 ? "photo" : "photos"} in your library.`}
 						{space && (
 							<>
 								{" "}
 								<Link prefetch="intent" to={`/spaces/${space.slug}`} className="font-medium text-brand-700 hover:underline">
-									Open the space page
+									View the space
 								</Link>
 							</>
 						)}
@@ -129,7 +129,7 @@ export default function Photos({ loaderData }: Route.ComponentProps) {
 
 			{params.get("welcome") && total === 0 && (
 				<p className="mt-6 rounded-xl bg-surface-100 px-5 py-4 text-ink-700">
-					Welcome! Start by uploading a few photos. Then pick the ones you love and turn them into a book.
+					Welcome! Pick the photos you love and turn them into a book.
 				</p>
 			)}
 
@@ -148,7 +148,7 @@ export default function Photos({ loaderData }: Route.ComponentProps) {
 				</div>
 			)}
 
-			{filtered && total === 0 && <p className="mt-10 text-center text-ink-500">No photos match. Try other words or clear the filters.</p>}
+			{filtered && total === 0 && <p className="mt-10 text-center text-ink-500">No photos found. Try different words or clear the filters.</p>}
 
 			{groups.map((group) => (
 				<section key={group.label} className="mt-10">
@@ -220,7 +220,7 @@ export default function Photos({ loaderData }: Route.ComponentProps) {
 			{photos.length < total && (
 				<div className="mt-8 text-center">
 					<Link to={`?${more}`} preventScrollReset className={buttonClass("secondary")}>
-						Show more photos
+						Load more photos
 					</Link>
 				</div>
 			)}

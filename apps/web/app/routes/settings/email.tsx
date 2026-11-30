@@ -22,7 +22,7 @@ export async function action({ request, context }: Route.ActionArgs) {
 		return settingsAction("verify", async () => {
 			await api.account.sendVerification();
 
-			return { message: "Sent. Open the link in the email to confirm." };
+			return { message: "Email sent. Open the link in it to confirm your address." };
 		});
 	}
 
@@ -47,7 +47,7 @@ export default function Email({ loaderData, actionData }: Route.ComponentProps) 
 
 	return (
 		<>
-			<PageHeader title="Email" description="You sign in with this address, and it's where we send security emails." />
+			<PageHeader title="Email" description="You use this address to sign in, and we'll send security alerts to it." />
 			<div className="space-y-6">
 				<Section>
 					<div className="flex flex-wrap items-center justify-between gap-4">
@@ -56,7 +56,7 @@ export default function Email({ loaderData, actionData }: Route.ComponentProps) 
 							{user.emailVerified ? (
 								<p className="mt-1 text-sm text-emerald-700">Confirmed</p>
 							) : (
-								<p className="mt-1 text-sm text-amber-700">Not confirmed yet. Check your inbox for our email.</p>
+								<p className="mt-1 text-sm text-amber-700">Your email isn't confirmed yet. Check your inbox for our message.</p>
 							)}
 						</div>
 						{!user.emailVerified && (
@@ -74,7 +74,7 @@ export default function Email({ loaderData, actionData }: Route.ComponentProps) 
 					)}
 				</Section>
 
-				<Section title="Use a different address" description="We'll tell your old address, and ask you to confirm the new one.">
+				<Section title="Change your email" description="We'll let your old address know, and ask you to confirm the new one.">
 					<Form method="post" className="max-w-md space-y-4">
 						<input type="hidden" name="intent" value="email" />
 						<Field label="New email" error={change?.fieldErrors.email}>

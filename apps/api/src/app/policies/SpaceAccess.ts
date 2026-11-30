@@ -34,7 +34,7 @@ export class SpaceAccess {
       .with('user')
       .first()
 
-    abortIf(!space, 'Space not found!', 404)
+    abortIf(!space, 'Space not found.', 404)
 
     return (await SpaceAccess.resolve(space!, viewer)).authorize('view')
   }
@@ -61,7 +61,7 @@ export class SpaceAccess {
 
   /** Stop unless the visitor may do this. Spaces they can't open look missing. */
   authorize(permission: SpacePermission): this {
-    abortIf(!this.can('view'), 'Space not found!', 404)
+    abortIf(!this.can('view'), 'Space not found.', 404)
     abortIf(!this.can(permission), 'You don’t have permission to do that in this space.', 403)
 
     return this
@@ -69,7 +69,7 @@ export class SpaceAccess {
 
   /** Stop unless the visitor owns the space. */
   authorizeOwner(message = 'Only the space owner can do that.'): this {
-    abortIf(!this.can('view'), 'Space not found!', 404)
+    abortIf(!this.can('view'), 'Space not found.', 404)
     abortIf(!this.isOwner, message, 403)
 
     return this

@@ -43,10 +43,10 @@ export default function ExploreSpaces({ loaderData }: Route.ComponentProps) {
 			{!spaces.length && (
 				<Empty>
 					{loaderData.filtered
-						? "No spaces match. Try other words or clear the filters."
+						? "No spaces found. Try different words or clear the filters."
 						: onProfile
 							? "No public spaces yet."
-							: "No public spaces yet. Make one of your spaces public and it shows up here."}
+							: "No public spaces yet. Make one of your spaces public and it will show up here."}
 				</Empty>
 			)}
 			<ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">

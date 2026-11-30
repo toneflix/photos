@@ -44,7 +44,7 @@ export function FramePicker({
     return (
       <View style={styles.panel}>
         <Text variant="muted" style={[styles.small, styles.center]}>
-          {page.layout !== 'text' ? 'Photos printed to the edge have no frame.' : 'Pages of words have no frame.'}
+          {page.layout !== 'text' ? "Photos that fill the page don't have a frame." : "Text-only pages don't have a frame."}
         </Text>
       </View>
     )

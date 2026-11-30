@@ -98,7 +98,7 @@ export default function Photos() {
                 ? `${total} ${total === 1 ? 'photo' : 'photos'} in ${space.name}.`
                 : `${total} ${total === 1 ? 'photo matches' : 'photos match'}.`
               : total === 0
-                ? 'Upload the photos you want in your books.'
+                ? 'Upload photos to use in your books.'
                 : `${total} ${total === 1 ? 'photo' : 'photos'} in your library.`}
           </Text>
         </View>
@@ -121,7 +121,7 @@ export default function Photos() {
         />
       )}
       {list.error ? <Callout>{FormProblem.from(list.error).message}</Callout> : null}
-      {filters.active && total === 0 && !list.loading && <Text variant="muted">No photos match. Try other words or clear the filters.</Text>}
+      {filters.active && total === 0 && !list.loading && <Text variant="muted">No photos found. Try different words or clear the filters.</Text>}
     </View>
   )
 

@@ -111,7 +111,7 @@ export default function Spaces({ loaderData, actionData }: Route.ComponentProps)
 			{shared.length > 0 && (
 				<section className="mt-16">
 					<h2 className="font-display text-2xl font-bold tracking-tight text-ink-900">Shared with you</h2>
-					<p className="mt-1 text-ink-500">Spaces other people invited you into.</p>
+					<p className="mt-1 text-ink-500">Spaces you've been invited to.</p>
 					<ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
 						{shared.map((space) => (
 							<SharedSpaceCard key={space.id} space={space} />
@@ -164,7 +164,7 @@ function SharedSpaceCard({ space }: { space: SharedSpace }) {
 				<fetcher.Form
 					method="post"
 					onSubmit={(event) => {
-						if (!confirm(`Leave “${space.name}”? Your photos and books leave the space and stay in your library.`)) event.preventDefault();
+						if (!confirm(`Leave “${space.name}”? Your photos and books will be removed from this space but stay in your library.`)) event.preventDefault();
 					}}
 				>
 					<input type="hidden" name="intent" value="leave" />
@@ -194,7 +194,7 @@ function SpaceFields({ space, error }: { space?: Space; error?: FormFailure }) {
 			<Field
 				label="Web address"
 				error={error?.fieldErrors.slug}
-				hint={space ? "Changing it breaks links you've already shared." : "Leave empty to make one from the name."}
+				hint={space ? "Changing it will break links you've already shared." : "Leave blank to create one from the name."}
 			>
 				<Input
 					addon="/spaces/"
@@ -214,8 +214,8 @@ function SpaceFields({ space, error }: { space?: Space; error?: FormFailure }) {
 					<span className="block font-semibold text-ink-900">Public space</span>
 					<span className="text-ink-500">
 						{visibility === "public"
-							? "Anyone can browse its public photos and books, and it shows on Explore."
-							: "Only you and the people you invite can open it. Its photos and books stay off Explore."}
+							? "Anyone can browse its public photos and books, and it appears on Explore."
+							: "Only you and people you invite can open it. Its photos and books won't appear on Explore."}
 					</span>
 				</span>
 				<input type="hidden" name="visibility" value={visibility} />
@@ -304,7 +304,7 @@ function SpaceEditor({ space, error, saved, onClose }: { space: Space; error?: F
 					preventScrollReset
 					className="border-t border-surface-200 px-6 py-4"
 					onSubmit={(event) => {
-						if (!confirm(`Delete “${space.name}”? Its photos and books stay in your library.`)) event.preventDefault();
+						if (!confirm(`Delete “${space.name}”? Its photos and books will stay in your library.`)) event.preventDefault();
 					}}
 				>
 					<input type="hidden" name="intent" value="delete" />

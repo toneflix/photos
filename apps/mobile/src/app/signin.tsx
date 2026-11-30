@@ -38,7 +38,7 @@ export default function SignIn() {
         </>
       }
     >
-      {reset && !login.error ? <Callout tone="notice">Your password was changed. Sign in with the new one.</Callout> : null}
+      {reset && !login.error ? <Callout tone="notice">Your password has been changed. Please sign in with your new password.</Callout> : null}
       {problem.summary ? <Callout>{problem.summary}</Callout> : null}
       <Field label="Email" error={problem.fields.email}>
         <Input
@@ -98,7 +98,7 @@ function TwoStep({ challengeToken }: { challengeToken: string }) {
       title="Two-step sign-in"
       subtitle={
         recovery
-          ? 'Enter one of the recovery codes you saved when you turned on two-step sign-in.'
+          ? 'Enter one of the recovery codes you saved.'
           : 'Open your authenticator app and enter the 6-digit code for Toneflix Photos.'
       }
     >

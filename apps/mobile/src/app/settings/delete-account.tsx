@@ -12,7 +12,7 @@ export default function DeleteAccount() {
   const [password, setPassword] = useState('')
 
   const destroy = async () => {
-    if (!(await confirm('Delete your account?', 'Every book and photo goes for good. This cannot be undone.', 'Delete everything'))) return
+    if (!(await confirm('Delete your account?', 'All your books and photos will be deleted. This cannot be undone.', 'Delete everything'))) return
 
     await remove.run(async () => {
       await api.account.remove({ password }).send()
@@ -23,7 +23,7 @@ export default function DeleteAccount() {
   return (
     <SettingsPage title="Delete account">
       <Section danger>
-        <Text>This deletes your account, every book and every photo for good. Links you've shared stop working.</Text>
+        <Text>This will permanently delete your account and all your books and photos. Any links you've shared will stop working.</Text>
         <Text variant="muted">
           Want to keep them?{' '}
           <Text variant="link" accessibilityRole="link" onPress={() => router.push('/settings/data')}>

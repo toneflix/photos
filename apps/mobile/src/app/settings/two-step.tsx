@@ -23,7 +23,7 @@ export default function TwoStep() {
   const show = (next: TwoFactorStatus) => status.update({ data: { ...status.data, data: next } })
 
   return (
-    <SettingsPage title="Two-step sign-in" description="After your password, ask for a code from an authenticator app like Google Authenticator or 1Password.">
+    <SettingsPage title="Two-step sign-in" description="Add an extra step when you sign in: a code from an authenticator app like Google Authenticator or 1Password.">
       <Section>
         {!current ? (
           status.error ? <Callout>{FormProblem.from(status.error).message}</Callout> : <ActivityIndicator color={colors.ink500} />
@@ -74,7 +74,7 @@ function Off({ onStarted }: { onStarted: (setup: TwoFactorSetup) => void }) {
     <>
       <View style={styles.state}>
         <View style={[styles.dot, styles.dotOff]} />
-        <Text variant="muted">Off. Anyone with your password can sign in.</Text>
+        <Text variant="muted">It's off. Anyone with your password can sign in.</Text>
       </View>
       {start.problem.message ? <Callout>{start.problem.message}</Callout> : null}
       <Button title={start.busy ? 'Starting…' : 'Turn on two-step sign-in'} loading={start.busy} onPress={begin} />
@@ -102,7 +102,7 @@ function SetupSteps({ setup, onEnabled }: { setup: TwoFactorSetup; onEnabled: (s
       <View style={styles.qr}>
         <QrCode value={setup.otpauthUrl} size={168} />
       </View>
-      <Text variant="muted">Using another device? Scan the code. Or enter this key:</Text>
+      <Text variant="muted">On another device? Scan the QR code or enter this key:</Text>
       <View style={styles.keyRow}>
         <Text selectable style={styles.key}>
           {key}
@@ -111,7 +111,7 @@ function SetupSteps({ setup, onEnabled }: { setup: TwoFactorSetup; onEnabled: (s
           Copy
         </Text>
       </View>
-      <Text style={styles.step}>2. Type the 6-digit code the app shows.</Text>
+      <Text style={styles.step}>2. Enter the 6-digit code from the app.</Text>
       <Field label="Code" error={enable.problem.fields.code}>
         <OtpInput value={code} onChange={setCode} onComplete={confirm} invalid={!!enable.problem.fields.code} disabled={enable.busy} />
       </Field>
@@ -159,9 +159,9 @@ function On({
         <Text style={styles.onText}>{status.recoveryCodesRemaining} recovery codes left</Text>
       </View>
       {regenerate.problem.message ? <Callout>{regenerate.problem.message}</Callout> : null}
-      <Button title="Make new recovery codes" variant="secondary" loading={regenerate.busy} onPress={newCodes} />
+      <Button title="Generate new recovery codes" variant="secondary" loading={regenerate.busy} onPress={newCodes} />
       <View style={styles.divider} />
-      <Field label="Password to turn it off" error={disable.problem.fields.password}>
+      <Field label="Enter your password to turn it off" error={disable.problem.fields.password}>
         <Input value={password} onChangeText={setPassword} secureTextEntry autoComplete="current-password" textContentType="password" />
       </Field>
       {disable.problem.summary ? <Callout>{disable.problem.summary}</Callout> : null}
@@ -175,7 +175,7 @@ function RecoveryCodes({ codes, onDone }: { codes: string[]; onDone: () => void 
 
   return (
     <>
-      <Text>Save these recovery codes somewhere safe. Each one signs you in once if you lose your phone. You won't see them again.</Text>
+      <Text>Save these recovery codes somewhere safe. If you lose your phone, each code can be used once to sign in. You won't be able to see them again.</Text>
       <View style={styles.codes}>
         {codes.map((code) => (
           <Text key={code} selectable style={styles.code}>

@@ -22,7 +22,7 @@ export function EmailBanner() {
           ? `We sent a new link to ${user.email}.`
           : resend.error
             ? FormProblem.from(resend.error).message
-            : 'Confirm your email so you can always get back into your account.'}
+            : 'Please confirm your email so you can recover your account if you ever need to.'}
       </Text>
       {!sent && (
         <Pressable accessibilityRole="button" disabled={resend.loading} onPress={() => resend.send().catch(() => undefined)} hitSlop={8}>

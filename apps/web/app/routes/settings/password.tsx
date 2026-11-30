@@ -25,7 +25,7 @@ export async function action({ request, context }: Route.ActionArgs) {
 			password_confirmation: String(form.get("password_confirmation") ?? ""),
 		});
 
-		return { message: "Password changed. Your other devices were signed out." };
+		return { message: "Password changed. You've been signed out on your other devices." };
 	});
 }
 
@@ -36,13 +36,13 @@ export default function Password({ actionData }: Route.ComponentProps) {
 
 	return (
 		<>
-			<PageHeader title="Password" description="Changing it signs you out on every other device." />
+			<PageHeader title="Password" description="Changing your password will sign you out on all other devices." />
 			<Section>
 				<Form method="post" className="max-w-md space-y-4" key={actionData?.message ?? "password"}>
 					<Field label="Current password" error={actionData?.fieldErrors.currentPassword}>
 						<Input name="currentPassword" type="password" autoComplete="current-password" required />
 					</Field>
-					<Field label="New password" error={actionData?.fieldErrors.password} hint="At least 8 characters.">
+					<Field label="New password" error={actionData?.fieldErrors.password} hint="Use at least 8 characters.">
 						<Input name="password" type="password" autoComplete="new-password" minLength={8} required />
 					</Field>
 					<Field label="Type it again">

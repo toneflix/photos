@@ -66,13 +66,13 @@ export function CoverTextSwitch({ design, value, onChange }: { design: CoverDesi
 
   return (
     <View style={styles.switchRow}>
-      <Text style={styles.switchLabel}>Print the title on the cover</Text>
+      <Text style={styles.switchLabel}>Show the title on the cover</Text>
       <Switch
         value={printed}
         onValueChange={(next) => onChange(next === fallback ? null : next)}
         trackColor={{ true: colors.brand600, false: colors.surface300 }}
         thumbColor={colors.white}
-        accessibilityLabel="Print the title on the cover"
+        accessibilityLabel="Show the title on the cover"
       />
     </View>
   )

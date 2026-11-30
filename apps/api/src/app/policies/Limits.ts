@@ -142,7 +142,7 @@ export class Limits {
   /** Codes may only carry `transfer` on plans that hand books to clients. A code that already has it keeps it. */
   async ensureCodePermissions(permissions: string[] | null | undefined, current: string[] = []): Promise<void> {
     if (permissions?.includes('transfer') && !current.includes('transfer')) {
-      await this.ensureAllowed('transfer_codes', 'permissions', 'Codes that hand a book to a client are not included in your plan.')
+      await this.ensureAllowed('transfer_codes', 'permissions', 'Transfer codes are not included in your plan.')
     }
   }
 
@@ -174,7 +174,7 @@ export class Limits {
     const custom = Math.max(Number(request.width) || 0, Number(request.height) || 0)
     const original = custom ? custom > largest : !request.size || request.size === 'original'
 
-    abortIf(original, `Full-size downloads are not included in your plan. Pick a size up to ${largest}px.`, 403)
+    abortIf(original, `Full-size downloads are not included in your plan. Choose a size up to ${largest}px.`, 403)
   }
 
   /** The cover line, brand and back cover a book prints. Saved text stays after the maker's plan ends, unless admins turn that off. */

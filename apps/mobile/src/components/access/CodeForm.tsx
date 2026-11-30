@@ -31,7 +31,7 @@ export function CodeForm({ onOpened, initial = '' }: { onOpened: (bookId: string
   return (
     <>
       {error ? <Callout>{error}</Callout> : null}
-      <Field label="Access code" hint="Like K7QM-4XTP. Capitals and the dash don't matter.">
+      <Field label="Access code" hint="For example, K7QM-4XTP. Case and dashes don't matter.">
         <Input
           value={code}
           onChangeText={(text) => setCode(text.toUpperCase())}

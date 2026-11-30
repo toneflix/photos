@@ -509,7 +509,7 @@ export default function BookEditor({ loaderData }: Route.ComponentProps) {
 											<PhotoPositionControls
 												position={current.photos[slot].position}
 												onChange={(position) => setPhotoPosition(slot, position)}
-												hint="Drag the photo on the page to choose what shows."
+												hint="Drag the photo on the page to adjust what's shown."
 											/>
 										</div>
 									)}
@@ -564,7 +564,7 @@ export default function BookEditor({ loaderData }: Route.ComponentProps) {
 						) : (
 							<div className="m-auto max-w-sm text-center">
 								<h2 className="font-serif text-2xl">This book has no pages yet</h2>
-								<p className="mt-2 text-ink-500">Drag photos from the right onto a page, or fill the book with everything you've uploaded.</p>
+								<p className="mt-2 text-ink-500">Drag photos from the right onto a page, or fill the book with all your photos.</p>
 								<div className="mt-5 flex justify-center gap-2">
 									<Button onClick={() => addPage()}>Add a page</Button>
 									{book.isOwner && photos.length > 0 && (
@@ -583,7 +583,7 @@ export default function BookEditor({ loaderData }: Route.ComponentProps) {
 							<h2 className="text-xs font-semibold tracking-wide text-ink-500 uppercase">{book.isOwner ? "Your photos" : "Photos in this book"}</h2>
 							{photos.some((p) => !usedIds.has(p.id)) && (
 								<button type="button" onClick={addUnused} className="text-sm font-medium text-brand-700 hover:underline">
-									Add unused as pages
+									Add remaining photos as pages
 								</button>
 							)}
 						</div>
@@ -679,7 +679,7 @@ function FramePicker({
 	if (bleeds(page.layout) || page.layout === "text") {
 		return (
 			<p className="text-center text-xs text-ink-500">
-				{page.layout !== "text" ? "Photos printed to the edge have no frame." : "Pages of words have no frame."}
+				{page.layout !== "text" ? "Photos that fill the page don't have a frame." : "Text-only pages don't have a frame."}
 			</p>
 		);
 	}
@@ -848,7 +848,7 @@ function SettingsDrawer({ book, spaces, bookPhotos, onClose }: { book: BookWithP
 							<CoverView book={FlipbookModel.cover(cover)} />
 						</div>
 					</div>
-					{coverPhoto && <PhotoPositionControls position={coverPosition} onChange={setCoverPosition} hint="Drag the cover photo to choose what shows." />}
+					{coverPhoto && <PhotoPositionControls position={coverPosition} onChange={setCoverPosition} hint="Drag the cover photo to adjust what's shown." />}
 					<Field label="Title">
 						<Input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={160} required />
 					</Field>
@@ -870,7 +870,7 @@ function SettingsDrawer({ book, spaces, bookPhotos, onClose }: { book: BookWithP
 							onChange={(e) => setCoverText(e.target.checked === coverHasText({ coverDesign }) ? null : e.target.checked)}
 							className="h-4 w-4 accent-brand-600"
 						/>
-						Print the title on the cover
+						Show the title on the cover
 					</label>
 					<ClothPicker value={theme} onChange={setTheme} />
 					<fieldset>
@@ -955,7 +955,7 @@ function SettingsDrawer({ book, spaces, bookPhotos, onClose }: { book: BookWithP
 							<input type="checkbox" checked={allowDownloads} onChange={(e) => setAllowDownloads(e.target.checked)} className="mt-0.5 h-4 w-4 accent-brand-600" />
 							<span>
 								Allow downloads
-								<span className="block text-ink-500">People who open the book can download its openly licensed photos. Clients with a transfer code always can.</span>
+								<span className="block text-ink-500">People who open the book can download its openly licensed photos. Anyone with a transfer code can always download them.</span>
 							</span>
 						</label>
 					)}
@@ -990,7 +990,7 @@ const BRANDING_KEYS = ["kicker", "brand", "imprint"] as const;
 /** The branding inputs, with the defaults admins set as placeholders. */
 function brandingFields({ bookKicker, bookImprint }: AppLimits): { key: keyof BookBrandingInput; label: string; placeholder: string; hint: string }[] {
 	return [
-		{ key: "kicker", label: "Cover line", placeholder: bookKicker, hint: "Small capitals above the title on the cover." },
+		{ key: "kicker", label: "Cover line", placeholder: bookKicker, hint: "Shown in small capitals above the title on the cover." },
 		{ key: "brand", label: "Your brand", placeholder: "Ada Studio", hint: "Printed on the back cover, above the imprint." },
 		{ key: "imprint", label: "Back cover name", placeholder: bookImprint, hint: `Printed on the back cover in place of ${bookImprint}.` },
 	];

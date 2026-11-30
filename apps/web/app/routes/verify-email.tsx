@@ -32,12 +32,12 @@ export default function VerifyEmail({ loaderData }: Route.ComponentProps) {
 
 	return (
 		<AuthFrame
-			title={verified ? "Email confirmed" : "We couldn't confirm it"}
-			subtitle={verified ? `${email} is confirmed.` : error}
+			title={verified ? "Email confirmed" : "We couldn't confirm your email"}
+			subtitle={verified ? email : error}
 		>
 			{!verified && (
 				<p className="mb-6 text-sm text-ink-500">
-					Links work for 24 hours and only for the address they were sent to. You can send a new one from{" "}
+					Confirmation links expire after 24 hours and only work for the address they were sent to. You can request a new one from{" "}
 					<Link prefetch="intent" to="/settings/email" className="font-medium text-brand-700 hover:underline">
 						your settings
 					</Link>

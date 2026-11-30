@@ -32,7 +32,7 @@ export default function Invites() {
       {invites.error ? <Callout>{FormProblem.from(invites.error).message}</Callout> : null}
       {!user.emailVerified && list.length > 0 ? <Callout tone="warning">Confirm your email address in Settings before you join a space.</Callout> : null}
       {invites.loading && !list.length ? <ActivityIndicator color={colors.ink500} /> : null}
-      {!invites.loading && !list.length ? <Text variant="muted">No invites waiting.</Text> : null}
+      {!invites.loading && !list.length ? <Text variant="muted">You have no pending invites.</Text> : null}
       {list.map((invite) => (
         <InviteCard key={invite.id} invite={invite} canJoin={user.emailVerified} onDone={() => drop(invite)} />
       ))}

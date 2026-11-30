@@ -22,7 +22,7 @@ export default class StatsController extends BaseController {
     const filters = await this.validateQuery({ days: 'nullable|integer|min:7|max:365' })
     const kind = String(this.params.kind) as ModeratedKind
 
-    abortIf(!Moderation.KINDS.includes(kind), 'Not found!', 404)
+    abortIf(!Moderation.KINDS.includes(kind), 'Not found.', 404)
 
     const item = await this.user
       .work(kind)

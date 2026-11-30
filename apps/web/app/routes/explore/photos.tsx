@@ -46,7 +46,7 @@ export default function ExplorePhotos({ loaderData }: Route.ComponentProps) {
 			{!photos.length && (
 				<Empty>
 					{loaderData.filtered
-						? "No photos match. Try other words or clear the filters."
+						? "No photos found. Try different words or clear the filters."
 						: params.space
 							? "No public photos in this space yet."
 							: params.maker

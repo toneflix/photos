@@ -52,10 +52,10 @@ export class SignIn {
     if (!user || !valid) {
       await throttle.hit()
 
-      throw new AuthenticationException('Email or password is not right', {
+      throw new AuthenticationException('Incorrect email or password.', {
         req: this.req as never,
         status: 422,
-        errors: { password: ['Email or password is not right'] },
+        errors: { password: ['Incorrect email or password.'] },
       })
     }
 
@@ -71,7 +71,7 @@ export class SignIn {
     const user = (await this.auth.authorizeTemporaryToken(challengeToken, 'two-factor-login')) as User
     const throttle = new Throttle(`two-factor:${user.id}`, SignIn.MAX_CODE_ATTEMPTS, await SignIn.lockoutSeconds())
 
-    await throttle.ensureAllowed('Too many wrong codes.')
+    await throttle.ensureAllowed('Too many incorrect codes.')
 
     const secret = await TwoFactor.getSecret(user.id)
     const code = answer.code?.replace(/\s/g, '')
@@ -82,7 +82,7 @@ export class SignIn {
 
     if (!passed) {
       await throttle.hit()
-      abort('That code is not right. Try again.', 422)
+      abort('That code is incorrect. Please try again.', 422)
     }
 
     await throttle.clear()

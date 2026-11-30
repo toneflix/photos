@@ -32,7 +32,7 @@ export default function Unlock({ actionData }: Route.ComponentProps) {
 			title="Open a book with a code"
 			subtitle={
 				<>
-					Someone shared a private photobook with you? Enter the code they gave you.{" "}
+					Enter the access code to unlock.{" "}
 					<Link prefetch="intent" to="/explore/books" className="font-medium text-brand-700 hover:underline">
 						Or browse public books
 					</Link>
@@ -41,7 +41,7 @@ export default function Unlock({ actionData }: Route.ComponentProps) {
 		>
 			<Form method="post" className="space-y-5">
 				{actionData?.error && <Alert>{actionData.error}</Alert>}
-				<Field label="Access code" hint="Like K7QM-4XTP. Capitals and the dash don't matter.">
+				<Field label="Access code" hint="For example, K7QM-4XTP. Case and dashes don't matter.">
 					<Input
 						name="code"
 						required

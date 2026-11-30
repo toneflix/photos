@@ -67,7 +67,7 @@ export function useFileDownload() {
 
 		try {
 			await new Promise<void>((resolve, reject) => {
-				const timer = window.setTimeout(() => reject(new Error("Your book took too long to get ready. Please try again.")), PRINT_TIMEOUT);
+				const timer = window.setTimeout(() => reject(new Error("Preparing your book took too long. Please try again.")), PRINT_TIMEOUT);
 
 				frame.addEventListener("load", () => {
 					const page = frame.contentDocument;

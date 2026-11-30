@@ -54,7 +54,7 @@ export async function handlePhotoIntent(api: PhotosEndpoints, form: FormData) {
 
 		if (intent === "make-book") {
 			const ids = form.getAll("photoIds").map(String).filter(Boolean);
-			if (!ids.length) return data({ ok: false as const, error: "Choose some photos first" }, { status: 422 });
+			if (!ids.length) return data({ ok: false as const, error: "Select at least one photo first." }, { status: 422 });
 			const title = String(form.get("title") ?? "").trim() || "Untitled book";
 			const { data: book } = await api.books.create({ title, spaceId: String(form.get("spaceId") ?? "") || null });
 			await api.books.savePages(book.id, autoLayout(ids));

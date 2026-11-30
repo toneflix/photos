@@ -18,7 +18,7 @@ export class ApiDownload extends DownloadRequest {
   async saveToPhotos() {
     const { granted } = await requestPermissionsAsync(true)
 
-    if (!granted) throw new Error('Allow Toneflix Photos to add to your photos, then try again.')
+    if (!granted) throw new Error('Allow Toneflix Photos to save to your photo library, then try again.')
 
     const file = await this.fetchFile()
 
@@ -33,7 +33,7 @@ export class ApiDownload extends DownloadRequest {
   async share(dialogTitle: string, type: ShareType = ApiDownload.ZIP) {
     const file = await this.fetchFile()
 
-    if (!(await Sharing.isAvailableAsync())) throw new Error('This device has no way to save the file.')
+    if (!(await Sharing.isAvailableAsync())) throw new Error("This file can't be saved on this device.")
 
     await Sharing.shareAsync(file.uri, { ...type, dialogTitle })
   }

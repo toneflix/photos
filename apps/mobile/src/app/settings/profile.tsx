@@ -55,7 +55,7 @@ export default function Profile() {
     })
 
   return (
-    <SettingsPage title="Profile" description="How you appear on the books you share.">
+    <SettingsPage title="Profile" description="How you appear to others on Toneflix Photos.">
       <Section title="Photo">
         <View style={styles.photo}>
           <Avatar user={user} size={72} />
@@ -77,7 +77,7 @@ export default function Profile() {
         <Field
           label="Username"
           error={profile.problem.fields.username}
-          hint={`Your profile lives at ${webUrl(`/makers/${user.username}`)}. Use 3 to 30 lower case letters, numbers or underscores.`}
+          hint={`Your profile is at ${webUrl(`/makers/${user.username}`)}. Use 3 to 30 lowercase letters, numbers or underscores.`}
         >
           <Input
             value={username}

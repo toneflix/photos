@@ -44,7 +44,7 @@ export default function ResetPassword({ loaderData, actionData }: Route.Componen
 	if (!loaderData.token) {
 		return (
 			<AuthFrame title="This link is incomplete" subtitle={subtitle}>
-				<p className="text-sm text-ink-500">Open the reset link from your email again, or ask for a new one.</p>
+				<p className="text-sm text-ink-500">Please open the link from your email again, or request a new one.</p>
 			</AuthFrame>
 		);
 	}
@@ -54,13 +54,13 @@ export default function ResetPassword({ loaderData, actionData }: Route.Componen
 			<Form method="post" className="space-y-5">
 				<input type="hidden" name="token" value={loaderData.token} />
 				{actionData?.error && !Object.keys(actionData.fieldErrors).length && <Alert>{actionData.error}</Alert>}
-				<Field label="New password" error={actionData?.fieldErrors.password} hint="At least 8 characters.">
+				<Field label="New password" error={actionData?.fieldErrors.password} hint="Use at least 8 characters.">
 					<Input name="password" type="password" autoComplete="new-password" minLength={8} required autoFocus />
 				</Field>
 				<Field label="Type it again">
 					<Input name="password_confirmation" type="password" autoComplete="new-password" minLength={8} required />
 				</Field>
-				<p className="text-xs text-ink-500">Every device signed in to your account will be signed out.</p>
+				<p className="text-xs text-ink-500">You'll be signed out on all your devices.</p>
 				<Button type="submit" className="w-full py-3" disabled={busy}>
 					{busy ? "Saving…" : "Save new password"}
 				</Button>

@@ -59,7 +59,7 @@ describe('Throttling', () => {
     const locked = await api('post', '/auth/two-factor', { challengeToken, code: totp(setup.body.data.secret) })
 
     expect(locked.status).toBe(429)
-    expect(locked.body.message).toContain('Too many wrong codes.')
+    expect(locked.body.message).toContain('Too many incorrect codes.')
   })
 
   it('stops trying access codes for a visitor who guessed wrong too often', async () => {
@@ -76,7 +76,7 @@ describe('Throttling', () => {
     const open = await api('get', `/books/${book.body.data.id}`, undefined, { 'X-Access-Code': code.body.data.code })
 
     expect(redeem.status).toBe(429)
-    expect(redeem.body.message).toContain('Too many wrong access codes.')
+    expect(redeem.body.message).toContain('Too many incorrect access codes.')
     expect(open.status).toBe(404)
   })
 })

@@ -79,7 +79,7 @@ export default function Books({ loaderData, actionData }: Route.ComponentProps) 
 							: space
 								? `${total} ${total === 1 ? "book" : "books"} in ${space.name}.`
 								: total === 0
-									? "Bind your photos into your first book."
+									? "Turn your photos into your first book."
 									: `${total} ${total === 1 ? "book" : "books"} on your shelf.`}
 					</p>
 				</div>
@@ -109,7 +109,7 @@ export default function Books({ loaderData, actionData }: Route.ComponentProps) 
 				</div>
 			)}
 
-			{filtered && total === 0 && <p className="mt-10 text-center text-ink-500">No books match. Try other words or clear the filters.</p>}
+			{filtered && total === 0 && <p className="mt-10 text-center text-ink-500">No books found. Try different words or clear the filters.</p>}
 
 			{books.length > 0 && (
 				<ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">

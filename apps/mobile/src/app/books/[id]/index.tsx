@@ -100,9 +100,9 @@ function LoadBook({ id, code, startPage, shareError }: { id: string; code: strin
   }
 
   return (
-    <AuthFrame title="This book is locked" subtitle="It's private. Enter the access code its owner gave you to open it.">
+    <AuthFrame title="This book is locked" subtitle="Enter the access code to unlock.">
       {shareError ? <Callout>{shareError}</Callout> : null}
-      {code ? <Callout>The access code you used no longer opens this book.</Callout> : null}
+      {code ? <Callout>The access code you used no longer works for this book.</Callout> : null}
       <CodeForm onOpened={(opened) => (opened === id ? undefined : router.replace({ pathname: '/books/[id]', params: { id: opened } }))} />
     </AuthFrame>
   )
@@ -181,9 +181,9 @@ function DownloadBook({ book, code, everything, onClose }: { book: BookWithPages
 
   return (
     <Sheet title="Download the photos" onClose={onClose}>
-      <Text variant="muted">{everything ? 'Every original photo in this book, as a zip.' : 'The openly licensed photos in this book, as a zip.'}</Text>
+      <Text variant="muted">{everything ? 'All original photos in this book, in a zip file.' : 'The openly licensed photos in this book, in a zip file.'}</Text>
       {state instanceof Error ? <Callout>{state.message}</Callout> : null}
-      <Button title={state === 'busy' ? 'Making the zip…' : 'Download zip'} size="lg" loading={state === 'busy'} onPress={download} />
+      <Button title={state === 'busy' ? 'Preparing your zip file…' : 'Download zip'} size="lg" loading={state === 'busy'} onPress={download} />
     </Sheet>
   )
 }
@@ -269,7 +269,7 @@ function Claim({ book, code, onClose }: { book: BookWithPages; code: string | nu
         “{book.title}” moves to your shelf with its own copies of every photo. You can edit it, share it and choose who can open it.
         {owner ? ` ${owner} will no longer be able to open or change it.` : ' Its current owner will no longer be able to open or change it.'}
       </Text>
-      <Text variant="muted">Every access code for the book stops working, so share new ones once it's yours.</Text>
+      <Text variant="muted">Once the book is yours, its old access codes will stop working. You can create new ones to share it.</Text>
       {error ? <Callout>{error}</Callout> : null}
       {user ? (
         <View style={styles.row}>
@@ -278,7 +278,7 @@ function Claim({ book, code, onClose }: { book: BookWithPages; code: string | nu
         </View>
       ) : (
         <>
-          <Text style={styles.strong}>Sign in or join first, then come back to this book.</Text>
+          <Text style={styles.strong}>Please sign in or create an account first, then come back to this book.</Text>
           <View style={styles.row}>
             <Button title="Sign in" variant="secondary" onPress={() => router.push('/signin')} style={styles.flex} />
             <Button title="Join free" onPress={() => router.push('/signup')} style={styles.flex} />

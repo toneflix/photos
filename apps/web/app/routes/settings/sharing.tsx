@@ -12,8 +12,8 @@ export const meta = () => [{ title: "Sharing · Settings · Toneflix Photos" }];
 
 const VISIBILITY: { value: Visibility; label: string; hint: string }[] = [
 	{ value: "private", label: "Only me", hint: "Nobody else can open new books until you share them." },
-	{ value: "shared", label: "Anyone with the link", hint: "New books open for people you send the link to." },
-	{ value: "public", label: "Public", hint: "New books show on Explore for everyone to open." },
+	{ value: "shared", label: "Anyone with the link", hint: "Anyone you send the link to can open new books." },
+	{ value: "public", label: "Public", hint: "New books appear on Explore for everyone." },
 ];
 
 export async function loader({ request, context }: Route.LoaderArgs) {
@@ -33,7 +33,7 @@ export async function action({ request, context }: Route.ActionArgs) {
 			return {
 				message: data.updated
 					? `${data.updated} ${data.updated === 1 ? "book is" : "books are"} private now.`
-					: "All your books were already private.",
+					: "All your books are already private.",
 			};
 		});
 	}
@@ -61,7 +61,7 @@ export default function Sharing({ loaderData, actionData }: Route.ComponentProps
 
 	return (
 		<>
-			<PageHeader title="Sharing" description="Who can open your new books and reuse your new photos." />
+			<PageHeader title="Sharing" description="Choose who can open your new books and use your new photos." />
 			<div className="space-y-6">
 				<Section>
 					<Form method="post" className="space-y-6">
@@ -92,7 +92,7 @@ export default function Sharing({ loaderData, actionData }: Route.ComponentProps
 						<fieldset>
 							<legend className="mb-1 text-sm font-medium text-ink-700">Licence for new photos</legend>
 							<p className="mb-3 text-xs text-ink-500">
-								What people may do with your photos on Explore.{" "}
+								What others can do with your photos on Explore.{" "}
 								<Link prefetch="intent" to="/licenses" className="font-medium text-brand-700 hover:underline">
 									About licences
 								</Link>
@@ -123,7 +123,7 @@ export default function Sharing({ loaderData, actionData }: Route.ComponentProps
 							<span>
 								<span className="block text-sm font-medium text-ink-900">Show my name on work I share</span>
 								<span className="block text-xs text-ink-500">
-									When off, people don't see who made your public photos and books, and only you can open your profile.
+									When this is off, your name is hidden on your public photos and books, and only you can see your profile.
 								</span>
 							</span>
 						</label>
@@ -131,7 +131,7 @@ export default function Sharing({ loaderData, actionData }: Route.ComponentProps
 							<input type="checkbox" name="showCounts" defaultChecked={user.showCounts} className="mt-1 h-4 w-4 accent-brand-600" />
 							<span>
 								<span className="block text-sm font-medium text-ink-900">Show view and download counts on my public work</span>
-								<span className="block text-xs text-ink-500">When off, only you see how often your photos, books and spaces are viewed and downloaded.</span>
+								<span className="block text-xs text-ink-500">When this is off, only you can see how often your photos, books and spaces are viewed and downloaded.</span>
 							</span>
 						</label>
 						<div className="flex items-center gap-3">
@@ -142,7 +142,7 @@ export default function Sharing({ loaderData, actionData }: Route.ComponentProps
 					</Form>
 				</Section>
 
-				<Section title="Stop sharing everything" description="Makes every book private at once. Shared links stop working.">
+				<Section title="Stop sharing everything" description="Make all your books private at once. Shared links will stop working.">
 					<Form method="post">
 						<Button variant="secondary" type="submit" name="intent" value="lock-books" disabled={busy("lock-books")}>
 							Make all books private

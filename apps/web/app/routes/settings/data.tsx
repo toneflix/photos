@@ -17,8 +17,8 @@ export default function Data() {
 			<PageHeader title="Your data" description="Download a copy of your photos, books and account." />
 			<Section>
 				<ul className="space-y-2 text-sm text-ink-700">
-					<li>Every photo, as the original file you uploaded</li>
-					<li>Your books, with each page's layout, photos and words</li>
+					<li>All your photos, as the original files you uploaded</li>
+					<li>Your books, including each page's layout, photos and text</li>
 					<li>Your account details and settings</li>
 				</ul>
 				<a href="/settings/export" download className={buttonClass("primary", "mt-6")}>
@@ -27,7 +27,7 @@ export default function Data() {
 					</svg>
 					Download a zip
 				</a>
-				<p className="mt-3 text-xs text-ink-500">Large libraries can take a minute to start downloading.</p>
+				<p className="mt-3 text-xs text-ink-500">If you have lots of photos, the download may take a minute to start.</p>
 			</Section>
 		</>
 	);

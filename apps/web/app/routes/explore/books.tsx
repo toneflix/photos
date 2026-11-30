@@ -45,12 +45,12 @@ export default function ExploreBooks({ loaderData }: Route.ComponentProps) {
 			{!books.length && (
 				<Empty>
 					{loaderData.filtered
-						? "No books match. Try other words or clear the filters."
+						? "No books found. Try different words or clear the filters."
 						: params.space
 							? "No public books in this space yet."
 							: params.maker
 								? "No public books yet."
-							: "No public books yet. Set a book to Public in its editor and it shows up here."}
+							: "No public books yet. Make a book public from its editor and it will show up here."}
 				</Empty>
 			)}
 			<ul className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">

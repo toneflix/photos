@@ -37,7 +37,7 @@ export default function DeleteAccount({ actionData }: Route.ComponentProps) {
 		<>
 			<PageHeader title="Delete account" />
 			<Section tone="danger">
-				<p className="text-ink-700">This deletes your account, every book and every photo for good. Links you've shared stop working.</p>
+				<p className="text-ink-700">This will permanently delete your account and all your books and photos. Any links you've shared will stop working.</p>
 				<p className="mt-2 text-sm text-ink-500">
 					Want to keep them?{" "}
 					<Link prefetch="intent" to="/settings/data" className="font-medium text-brand-700 hover:underline">

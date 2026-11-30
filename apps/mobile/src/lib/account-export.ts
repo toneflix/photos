@@ -15,7 +15,7 @@ export async function downloadAccountExport() {
     idempotent: true,
   })
 
-  if (!(await Sharing.isAvailableAsync())) throw new Error('This device has no way to save the zip.')
+  if (!(await Sharing.isAvailableAsync())) throw new Error("This zip file can't be saved on this device.")
 
   await Sharing.shareAsync(file.uri, { mimeType: 'application/zip', UTI: 'public.zip-archive', dialogTitle: 'Save your Toneflix Photos data' })
 }

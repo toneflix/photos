@@ -9,7 +9,7 @@ export class AccountMail {
       user,
       'Confirm your email address',
       `<p>Hi ${AccountMail.escape(user.name)},</p>
-      <p>Confirm this is your email address for Toneflix Photos.</p>
+      <p>Please confirm this email address for your Toneflix Photos account.</p>
       ${AccountMail.button('Confirm email', link)}
       <p>The link works for 24 hours. If you didn't create an account, you can ignore this email.</p>`,
     )
@@ -20,9 +20,9 @@ export class AccountMail {
       user,
       'Reset your password',
       `<p>Hi ${AccountMail.escape(user.name)},</p>
-      <p>Someone asked to reset the password for your Toneflix Photos account.</p>
+      <p>We received a request to reset the password for your Toneflix Photos account.</p>
       ${AccountMail.button('Choose a new password', link)}
-      <p>The link works for ${minutes} minutes. If it wasn't you, ignore this email and your password stays the same.</p>`,
+      <p>The link works for ${minutes} minutes. If you didn't request this, you can ignore this email and your password won't change.</p>`,
     )
   }
 
@@ -31,8 +31,8 @@ export class AccountMail {
       user,
       'Your password was changed',
       `<p>Hi ${AccountMail.escape(user.name)},</p>
-      <p>The password for your Toneflix Photos account was just changed and your other devices were signed out.</p>
-      <p>If this wasn't you, reset your password straight away.</p>
+      <p>Your Toneflix Photos password was just changed, and you've been signed out on your other devices.</p>
+      <p>If you didn't make this change, reset your password right away.</p>
       ${AccountMail.button('Reset password', `${config('app.frontend_url')}/forgot-password`)}`,
     )
   }
@@ -43,7 +43,7 @@ export class AccountMail {
       'Your email address was changed',
       `<p>Hi ${AccountMail.escape(user.name)},</p>
       <p>The email for your Toneflix Photos account was changed from this address to ${AccountMail.escape(user.email)}.</p>
-      <p>If this wasn't you, reply to this email so we can help you recover the account.</p>`,
+      <p>If you didn't make this change, reply to this email and we'll help you recover your account.</p>`,
     )
   }
 

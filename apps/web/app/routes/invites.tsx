@@ -62,7 +62,7 @@ export default function Invites({ loaderData, actionData }: Route.ComponentProps
 				</ul>
 			) : (
 				<div className="mt-8 panel p-8 text-center">
-					<p className="text-ink-700">No invites waiting.</p>
+					<p className="text-ink-700">You have no pending invites.</p>
 					<Link prefetch="intent" to="/spaces" className={`${buttonClass("secondary")} mt-4`}>
 						Go to your spaces
 					</Link>

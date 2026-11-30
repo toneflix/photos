@@ -200,7 +200,7 @@ export class User extends BaseUser {
           .where({ username: handle.toLowerCase() })
           .first()
 
-    abortIf(!user || (!user.hasProfile() && viewer?.id !== user.id), 'Maker not found!', 404)
+    abortIf(!user || (!user.hasProfile() && viewer?.id !== user.id), 'Maker not found.', 404)
 
     return user as User
   }

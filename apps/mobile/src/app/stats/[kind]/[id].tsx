@@ -40,7 +40,7 @@ export default function ItemStats() {
             </Section>
           ) : (
             <Section title="Daily charts for books come with Premium">
-              <Text variant="muted">Your plan shows each book's totals. Premium adds a chart of its views and downloads day by day.</Text>
+              <Text variant="muted">Your plan shows each book's totals.</Text>
             </Section>
           )}
           <Section>

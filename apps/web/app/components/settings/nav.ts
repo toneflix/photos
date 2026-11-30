@@ -4,15 +4,15 @@ export const SETTINGS_GROUPS = [
 		label: "Account",
 		pages: [
 			{ to: "/settings/profile", label: "Profile", hint: "Your name and photo" },
-			{ to: "/settings/email", label: "Email", hint: "Your address and confirming it" },
-			{ to: "/settings/plan", label: "Plan", hint: "What your account includes and payments" },
+			{ to: "/settings/email", label: "Email", hint: "The address you sign in with" },
+			{ to: "/settings/plan", label: "Plan", hint: "What's included and your payments" },
 		],
 	},
 	{
 		label: "Security",
 		pages: [
-			{ to: "/settings/password", label: "Password", hint: "Change the password you sign in with" },
-			{ to: "/settings/two-step", label: "Two-step sign-in", hint: "A code from your phone after your password" },
+			{ to: "/settings/password", label: "Password", hint: "Choose a new password" },
+			{ to: "/settings/two-step", label: "Two-step sign-in", hint: "Use a code from your phone to sign in" },
 			{ to: "/settings/devices", label: "Devices", hint: "Where you're signed in" },
 		],
 	},
@@ -20,8 +20,8 @@ export const SETTINGS_GROUPS = [
 		label: "Privacy",
 		pages: [
 			{ to: "/settings/sharing", label: "Sharing", hint: "Who can open your books" },
-			{ to: "/settings/data", label: "Your data", hint: "A copy of your photos and books" },
-			{ to: "/settings/delete-account", label: "Delete account", hint: "Remove your account for good", danger: true },
+			{ to: "/settings/data", label: "Your data", hint: "Download a copy of your photos and books" },
+			{ to: "/settings/delete-account", label: "Delete account", hint: "Permanently delete your account and photos", danger: true },
 		],
 	},
 ] as const;

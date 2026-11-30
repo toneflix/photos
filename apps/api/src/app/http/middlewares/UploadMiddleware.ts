@@ -20,7 +20,7 @@ export class UploadMiddleware {
     const maxMb = Math.max(await Limits.largestPhotoMb(), await Settings.number('uploads.max_avatar_mb'))
     const messages: Record<string, string> = {
       LIMIT_FILE_SIZE: `Files can be up to ${maxMb} MB.`,
-      LIMIT_FILE_COUNT: 'Send one file at a time.',
+      LIMIT_FILE_COUNT: 'Please upload one file at a time.',
     }
 
     return this.parser(maxMb).handler(req, res, (error?: any) => {

@@ -49,7 +49,7 @@ function Roster({ space }: { space: PublicSpace }) {
       <Invite spaceId={space.id} canManage={space.canEdit} onInvited={(member) => replace([member, ...list])} />
 
       <Text variant="title" style={styles.section}>
-        {list.length ? `${list.length} ${list.length === 1 ? 'person' : 'people'}` : 'Nobody invited yet'}
+        {list.length ? `${list.length} ${list.length === 1 ? 'person' : 'people'}` : 'No one has been invited yet'}
       </Text>
       {members.loading && !list.length ? <ActivityIndicator color={colors.ink500} /> : null}
       {list.map((member) => (
@@ -93,7 +93,7 @@ function Invite({ spaceId, canManage, onInvited }: { spaceId: string; canManage:
     <View style={styles.card}>
       <Text variant="title">Invite someone</Text>
       {problem?.summary ? <Callout>{problem.summary}</Callout> : null}
-      <Field label="Email address" error={problem?.fields.email} hint="They get an email and join from an account with this address.">
+      <Field label="Email address" error={problem?.fields.email} hint="We'll send them an email. They'll need an account with this address to join.">
         <Input value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" autoComplete="email" placeholder="ada@example.com" />
       </Field>
       <PermissionPicker selected={permissions} canManage={canManage} onChange={setPermissions} />
@@ -146,7 +146,7 @@ function MemberCard({
   const remove = async () => {
     const asked = invited
       ? await confirm('Cancel this invite?', `${member.email} won't be able to join.`, 'Cancel invite')
-      : await confirm(`Remove ${member.name ?? member.email}?`, 'Their photos and books leave the space and stay in their own library.', 'Remove')
+      : await confirm(`Remove ${member.name ?? member.email}?`, 'Their photos and books will be removed from this space but stay in their library.', 'Remove')
 
     if (!asked) return
 
@@ -164,7 +164,7 @@ function MemberCard({
         </Text>
         <Text variant="muted" numberOfLines={1}>
           {member.name ? `${member.email} · ` : ''}
-          {invited ? 'Invite sent, not joined yet' : 'Joined'}
+          {invited ? "Invite sent. They haven't joined yet." : 'Joined'}
         </Text>
       </View>
       <View style={styles.badges}>

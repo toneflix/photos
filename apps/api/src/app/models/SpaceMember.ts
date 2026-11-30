@@ -64,8 +64,8 @@ export class SpaceMember extends Model {
       .where({ email })
       .exists()
 
-    if (owner.email === email) throw ValidationException.withMessages({ email: 'This is the space owner’s address.' })
-    if (taken) throw ValidationException.withMessages({ email: 'This person is already invited to the space.' })
+    if (owner.email === email) throw ValidationException.withMessages({ email: "That's the space owner's email address." })
+    if (taken) throw ValidationException.withMessages({ email: 'This person has already been invited to the space.' })
 
     return space.members().create({
       email,
