@@ -1,14 +1,15 @@
 import sharp, { type Metadata } from 'sharp'
 import { InvisibleWatermark } from './InvisibleWatermark'
+import { VisibleWatermark } from './VisibleWatermark'
 
-/** Where a file said it was made with AI: Content Credentials, its metadata, or an invisible watermark. */
-export type AiSignal = 'content-credentials' | 'metadata' | 'watermark'
+/** Where a file said it was made with AI: Content Credentials, its metadata, an invisible watermark, or an AI tool's visible mark. */
+export type AiSignal = 'content-credentials' | 'metadata' | 'watermark' | 'visible-mark'
 
 /**
  * Reads what an image file says about being made with AI, before it is re-encoded.
  * Content Credentials (C2PA) and IPTC metadata name the source as AI with the IPTC digital source
- * types below; image tools that save their prompt in PNG text, and Stable Diffusion's invisible
- * watermark, are read too. Files with these removed read as unlabelled.
+ * types below; image tools that save their prompt in PNG text, Stable Diffusion's invisible
+ * watermark and the visible marks some tools stamp in a corner are read too. Files with these removed read as unlabelled.
  */
 export class AiSignals {
   /** IPTC digital source types for media made wholly or partly by generative AI. */
@@ -30,6 +31,7 @@ export class AiSignals {
 
     if (metadata && this.describesAi(metadata)) return 'metadata'
     if (await new InvisibleWatermark(this.bytes).found()) return 'watermark'
+    if (await new VisibleWatermark(this.bytes).found()) return 'visible-mark'
 
     return null
   }

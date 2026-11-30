@@ -85,7 +85,7 @@ export function PhotoView({ photo, more, onClose, moves = {} }: { photo: PublicP
 					<div className="panel rounded-xl p-4">
 						<AiBadge />
 						<p className="mt-2 text-sm text-ink-500">
-							{photo.aiSignal ? "This photo's file says it was made with AI." : "The maker says this photo was made with AI."}
+							{aiNote(photo)}
 						</p>
 					</div>
 				)}
@@ -191,6 +191,14 @@ function IconOpen() {
 		</svg>
 	);
 }
+
+/** Why the photo carries the AI label. */
+const aiNote = (photo: PublicPhotoDetail) => {
+	if (photo.aiSignal === "visible-mark") return "This photo carries an AI tool's mark.";
+	if (photo.aiSignal) return "This photo's file says it was made with AI.";
+
+	return "The maker says this photo was made with AI.";
+};
 
 const formatDate = (value: string) =>
 	new Date(value).toLocaleDateString(undefined, {

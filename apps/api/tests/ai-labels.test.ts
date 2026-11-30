@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs'
 import request from 'parasito'
 import sharp from 'sharp'
 import { seedPlans } from './support/plans'
+import { VisibleWatermark } from '../src/app/support/VisibleWatermark'
 
 const AI_SOURCE = 'http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia'
 
@@ -116,6 +117,26 @@ describe('AI labels', () => {
 
     expect(await upload(marked, 'image/png')).toMatchObject({ aiGenerated: true, aiSignal: 'watermark' })
     expect(await upload(unmarked, 'image/png')).toMatchObject({ aiGenerated: false, aiSignal: null })
+  })
+
+  it("spots an AI tool's visible mark in the corner", async () => {
+    const scene = await sharp({ create: { width: 1024, height: 768, channels: 3, background: '#5f7f6a' } })
+      .composite([{ input: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768"><circle cx="400" cy="300" r="220" fill="#d9c27a"/></svg>') }])
+      .png()
+      .toBuffer()
+
+    const bar = await sharp(Buffer.from(VisibleWatermark.TEMPLATES.find(({ name }) => name === 'DALL·E')!.image))
+      .resize({ width: 60 })
+      .png()
+      .toBuffer()
+
+    const marked = await sharp(scene)
+      .composite([{ input: bar, left: 1024 - 60, top: 768 - 12 }])
+      .jpeg()
+      .toBuffer()
+
+    expect(await upload(marked, 'image/jpeg')).toMatchObject({ aiGenerated: true, aiSignal: 'visible-mark' })
+    expect(await upload(await sharp(scene).jpeg().toBuffer(), 'image/jpeg')).toMatchObject({ aiGenerated: false })
   })
 
   it('keeps a detected photo labelled even when the upload says otherwise, and lets the owner change it later', async () => {

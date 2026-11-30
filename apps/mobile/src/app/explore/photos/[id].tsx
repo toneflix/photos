@@ -73,7 +73,13 @@ function PublicPhotoPage({ id, preview, neighbours }: { id: string; preview?: Se
         {photo.aiGenerated && (
           <View style={styles.panel}>
             <AiBadge />
-            <Text variant="muted">{photo.aiSignal ? "This photo's file says it was made with AI." : 'The maker says this photo was made with AI.'}</Text>
+            <Text variant="muted">
+              {photo.aiSignal === 'visible-mark'
+                ? "This photo carries an AI tool's mark."
+                : photo.aiSignal
+                  ? "This photo's file says it was made with AI."
+                  : 'The maker says this photo was made with AI.'}
+            </Text>
           </View>
         )}
 

@@ -125,8 +125,8 @@ export interface Photo {
   updatedAt: string
 }
 
-/** Where an uploaded file said it was made with AI: its Content Credentials, its metadata, or an invisible watermark. */
-export type AiSignal = 'content-credentials' | 'metadata' | 'watermark'
+/** Where an uploaded file said it was made with AI: its Content Credentials, its metadata, an invisible watermark, or an AI tool's visible mark. */
+export type AiSignal = 'content-credentials' | 'metadata' | 'watermark' | 'visible-mark'
 
 /** A preset download size: `original`, `large`, `medium` or `small`. */
 export type PhotoDownloadPreset = 'original' | 'large' | 'medium' | 'small'

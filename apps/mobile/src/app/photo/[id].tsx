@@ -119,7 +119,7 @@ function LibraryPhoto({ id, preview, neighbours }: { id: string; preview?: Seque
             <Text variant="label">Made with AI</Text>
             <Text variant="muted">
               {photo.aiGenerated ? 'Explore shows an AI generated label.' : 'Turn on if AI made or changed this photo.'}
-              {photo.aiSignal ? ' The file says it was made with AI.' : ''}
+              {photo.aiSignal ? (photo.aiSignal === 'visible-mark' ? " It carries an AI tool's mark." : ' The file says it was made with AI.') : ''}
             </Text>
           </View>
           <Switch
