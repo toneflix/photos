@@ -100,7 +100,7 @@ function LoadBook({ id, code, startPage, shareError }: { id: string; code: strin
   }
 
   return (
-    <AuthFrame title="This book is locked" subtitle="Enter the access code its owner gave you.">
+    <AuthFrame title="This book is locked" subtitle="Enter the access code to unlock.">
       {shareError ? <Callout>{shareError}</Callout> : null}
       {code ? <Callout>The access code you used no longer opens this book.</Callout> : null}
       <CodeForm onOpened={(opened) => (opened === id ? undefined : router.replace({ pathname: '/books/[id]', params: { id: opened } }))} />
