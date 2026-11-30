@@ -24,7 +24,7 @@ export const SETTINGS_GROUPS: { label: string; pages: { to: Href; label: string;
     pages: [
       { to: '/settings/sharing', label: 'Sharing', hint: 'Who can open your books' },
       { to: '/settings/data', label: 'Your data', hint: "A copy of your photos and books" },
-      { to: '/settings/delete-account', label: 'Delete account', hint: 'Every book and photo goes too', danger: true },
+      { to: '/settings/delete-account', label: 'Delete account', hint: 'Your books and photos too', danger: true },
     ],
   },
 ]

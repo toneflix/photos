@@ -12,7 +12,7 @@ export default function DeleteAccount() {
   const [password, setPassword] = useState('')
 
   const destroy = async () => {
-    if (!(await confirm('Delete your account?', 'Every book and photo goes for good.', 'Delete everything'))) return
+    if (!(await confirm('Delete your account?', 'All your books and photos will be deleted. This cannot be undone.', 'Delete everything'))) return
 
     await remove.run(async () => {
       await api.account.remove({ password }).send()
