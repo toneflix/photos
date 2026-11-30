@@ -34,7 +34,7 @@ export const AI_FILTER: FilterField = {
   name: 'ai',
   label: 'Made with AI',
   options: [
-    { value: '', label: 'AI or not' },
+    { value: '', label: 'All' },
     { value: 'hide', label: 'No AI' },
     { value: 'only', label: 'Only AI' },
   ],
