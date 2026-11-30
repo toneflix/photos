@@ -35,7 +35,7 @@ export default function ForgotPassword() {
       ) : (
         <>
           {problem.summary ? <Callout>{problem.summary}</Callout> : null}
-          <Text variant="muted">We'll email you a link to choose a new one.</Text>
+          <Text variant="muted">We'll email you a link to choose a new password.</Text>
           <Field label="Email" error={problem.fields.email}>
             <Input
               value={email}

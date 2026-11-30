@@ -48,7 +48,7 @@ export default function ForgotPassword({ actionData }: Route.ComponentProps) {
 			) : (
 				<Form method="post" className="space-y-5">
 					{actionData?.error && !Object.keys(actionData.fieldErrors).length && <Alert>{actionData.error}</Alert>}
-					<p className="text-sm text-ink-500">We'll email you a link to choose a new one.</p>
+					<p className="text-sm text-ink-500">We'll email you a link to choose a new password.</p>
 					<Field label="Email" error={actionData?.fieldErrors.email}>
 						<Input name="email" type="email" autoComplete="email" required defaultValue={actionData?.email} autoFocus />
 					</Field>
