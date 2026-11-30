@@ -52,7 +52,7 @@ export default function CheckoutComplete({ loaderData }: Route.ComponentProps) {
 					}
 				: {
 						title: "Confirming your payment",
-						body: "This page updates once the payment is confirmed.",
+						body: "This page updates on its own.",
 						tone: "wait",
 					};
 

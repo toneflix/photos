@@ -64,7 +64,7 @@ export default function ItemStats({ loaderData }: Route.ComponentProps) {
 				) : (
 					<section className="panel flex flex-col justify-center gap-2 px-6 py-10 text-center">
 						<h2 className="font-display text-lg font-bold text-ink-900">Daily charts for books come with Premium</h2>
-						<p className="mx-auto max-w-md text-sm text-ink-500">Your plan shows each book’s totals. Premium adds a chart of its views and downloads day by day.</p>
+						<p className="mx-auto max-w-md text-sm text-ink-500">Your plan shows each book’s totals.</p>
 					</section>
 				)}
 

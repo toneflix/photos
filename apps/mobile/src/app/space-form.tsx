@@ -43,7 +43,7 @@ export default function SpaceForm() {
   }, [existing.data])
 
   const destroy = async () => {
-    const ok = await confirm('Delete this space?', 'Its photos and books stay in your library, just outside any space.', 'Delete')
+    const ok = await confirm('Delete this space?', 'Its photos and books stay in your library.', 'Delete')
 
     if (ok) remove.send().catch(() => undefined)
   }

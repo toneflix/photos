@@ -108,7 +108,7 @@ export default function App() {
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 	let message = "Something went wrong";
-	let details = "An unexpected error occurred. Please try again.";
+	let details = "Please try again.";
 	let stack: string | undefined;
 
 	if (isRouteErrorResponse(error)) {

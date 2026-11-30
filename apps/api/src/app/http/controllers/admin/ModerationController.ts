@@ -38,7 +38,7 @@ export default class ModerationController extends BaseController {
   private moderation(): Moderation {
     const kind = String(this.params.kind) as ModeratedKind
 
-    abortIf(!Moderation.KINDS.includes(kind), 'Not found!', 404)
+    abortIf(!Moderation.KINDS.includes(kind), 'Not found.', 404)
 
     return new Moderation(kind)
   }

@@ -9,7 +9,7 @@ export class AccountMail {
       user,
       'Confirm your email address',
       `<p>Hi ${AccountMail.escape(user.name)},</p>
-      <p>Confirm this is your email address for Toneflix Photos.</p>
+      <p>This address is now on your Toneflix Photos account.</p>
       ${AccountMail.button('Confirm email', link)}
       <p>The link works for 24 hours. If you didn't create an account, you can ignore this email.</p>`,
     )

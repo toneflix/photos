@@ -85,7 +85,7 @@ export class BookAccess {
 
   /** Stop unless the visitor may do this. Books they can't open look missing. */
   authorize(permission: BookPermission): this {
-    abortIf(!this.can('view'), 'Book not found!', 404)
+    abortIf(!this.can('view'), 'Book not found.', 404)
     abortIf(!this.can(permission), 'This access code does not allow that.', 403)
 
     return this

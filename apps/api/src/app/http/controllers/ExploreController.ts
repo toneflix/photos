@@ -48,7 +48,7 @@ export default class ExploreController extends BaseController {
       .with(['user', 'space'])
       .findOrFail(String(this.params.photo))
 
-    abortIf(!(await photo.isListedFor(viewer)), 'Photo not found!', 404)
+    abortIf(!(await photo.isListedFor(viewer)), 'Photo not found.', 404)
 
     await new ContentStats(photo).view(this.visitor(viewer), viewer)
 
@@ -60,7 +60,7 @@ export default class ExploreController extends BaseController {
     const viewer = await this.viewer()
     const photo = await Photo.scope('public').findOrFail(String(this.params.photo))
 
-    abortIf(!(await photo.isListedFor(viewer)), 'Photo not found!', 404)
+    abortIf(!(await photo.isListedFor(viewer)), 'Photo not found.', 404)
     abortIf(!photo.allowsDownload(), 'The photographer keeps all rights to this photo, so it cannot be downloaded.', 403)
 
     await new ContentStats(photo).download(this.visitor(viewer), viewer)

@@ -107,7 +107,7 @@ function TwoStepForm({
 			title="Two-step sign-in"
 			subtitle={
 				recovery
-					? "Enter one of the recovery codes you saved when you turned on two-step sign-in."
+					? "Enter one of the recovery codes you saved."
 					: "Open your authenticator app and enter the 6-digit code for Toneflix Photos."
 			}
 		>

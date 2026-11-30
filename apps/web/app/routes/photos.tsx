@@ -129,7 +129,7 @@ export default function Photos({ loaderData }: Route.ComponentProps) {
 
 			{params.get("welcome") && total === 0 && (
 				<p className="mt-6 rounded-xl bg-surface-100 px-5 py-4 text-ink-700">
-					Welcome! Start by uploading a few photos. Then pick the ones you love and turn them into a book.
+					Welcome! Pick the photos you love and turn them into a book.
 				</p>
 			)}
 

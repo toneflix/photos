@@ -51,7 +51,7 @@ export class Settings {
   static group(id: string): SettingGroup {
     const group = Settings.groups().find((group) => group.id === id)
 
-    abortIf(!group, 'Settings group not found!', 404)
+    abortIf(!group, 'Settings group not found.', 404)
 
     return group!
   }

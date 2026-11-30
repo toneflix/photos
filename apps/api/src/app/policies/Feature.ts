@@ -57,7 +57,7 @@ export class Feature {
     {
       key: 'max_photo_size',
       title: 'Largest photo upload',
-      description: 'The biggest single photo you can upload.',
+      description: 'Bigger files are turned away.',
       type: 'limit',
       unit: 'MB',
       fallback: 0,
@@ -73,7 +73,7 @@ export class Feature {
     {
       key: 'max_book_pages',
       title: 'Pages per book',
-      description: 'How many pages each book can have.',
+      description: "Books with more pages can't be saved.",
       type: 'limit',
       unit: 'pages',
       fallback: 0,

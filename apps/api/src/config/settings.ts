@@ -45,7 +45,7 @@ export default () => {
             env: 'UPLOADS_MAX_AVATAR_MB',
             type: 'number',
             label: 'Largest profile photo',
-            help: 'For profile photos in account settings.',
+            help: 'Bigger files are turned away.',
             unit: 'MB',
             min: 1,
             max: 50,

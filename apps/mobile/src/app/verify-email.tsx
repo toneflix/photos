@@ -37,7 +37,7 @@ export default function VerifyEmail() {
   }
 
   return (
-    <AuthFrame title="Email confirmed" subtitle={`${data.data.email} is confirmed.`}>
+    <AuthFrame title="Email confirmed" subtitle={data.data.email}>
       <Button title={next.label} size="lg" onPress={() => router.replace(next.href)} />
     </AuthFrame>
   )

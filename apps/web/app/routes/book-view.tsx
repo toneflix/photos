@@ -253,7 +253,7 @@ function LockedBook({ error }: { error: string | null }) {
 	const { pathname } = useLocation();
 
 	return (
-		<AuthFrame title="This book is locked" subtitle="It's private. Enter the access code its owner gave you to open it.">
+		<AuthFrame title="This book is locked" subtitle="Enter the access code its owner gave you.">
 			<Form method="post" className="space-y-5">
 				{error && <Alert>{error}</Alert>}
 				<input type="hidden" name="intent" value="unlock" />
