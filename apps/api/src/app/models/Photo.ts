@@ -211,6 +211,19 @@ export class Photo extends Model {
     return true
   }
 
+  /**
+   * Read the stored original again for AI signals. A signal marks the photo as made with AI;
+   * without one the owner's own choice stays. Returns the signal found.
+   */
+  async classify(): Promise<AiSignal | null> {
+    const bytes = Buffer.from(await Storage.disk(this.disk as never).getBytes(this.path))
+    const aiSignal = await new AiSignals(bytes).read()
+
+    await this.update(aiSignal ? { aiSignal, aiGenerated: true } : { aiSignal })
+
+    return aiSignal
+  }
+
   /** A private copy of this photo, files included, in another person's library. */
   async copyTo(owner: User): Promise<Photo> {
     const storage = Storage.disk(this.disk as never)
