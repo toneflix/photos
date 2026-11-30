@@ -916,6 +916,7 @@ function SettingsDrawer({ book, spaces, bookPhotos, onClose }: { book: BookWithP
 									[
 										["private", "Only me"],
 										["shared", "Anyone with the link"],
+										["public", "Public, on Explore"],
 									] as [Visibility, string][]
 								).map(([value, label]) => (
 									<label
@@ -925,7 +926,7 @@ function SettingsDrawer({ book, spaces, bookPhotos, onClose }: { book: BookWithP
 										<input
 											type="radio"
 											name="visibility"
-											checked={visibility === value || (value === "shared" && visibility === "public")}
+											checked={visibility === value}
 											onChange={() => setVisibility(value)}
 											className="accent-brand-600"
 										/>

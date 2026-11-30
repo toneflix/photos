@@ -21,6 +21,7 @@ export type BookChanges = Partial<Pick<BookWithPages, 'title' | 'description' | 
 const VISIBILITY: [Visibility, string][] = [
   ['private', 'Only me'],
   ['shared', 'Anyone with the link'],
+  ['public', 'Public, on Explore'],
 ]
 
 /** Title, cover and who can open the book, in a sheet over the editor. */
@@ -159,7 +160,7 @@ export function BookSettings({
             <Field label="Who can open it">
               <View style={styles.options}>
                 {VISIBILITY.map(([value, label]) => {
-                  const checked = visibility === value || (value === 'shared' && visibility === 'public')
+                  const checked = visibility === value
 
                   return (
                     <Pressable key={value} onPress={() => setVisibility(value)} accessibilityRole="radio" accessibilityState={{ checked }} style={[styles.option, checked && styles.optionOn]}>
